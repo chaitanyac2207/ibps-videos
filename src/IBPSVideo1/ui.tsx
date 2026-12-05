@@ -244,7 +244,7 @@ export const Sfx: React.FC<{ name: SfxName; at?: number; vol?: number; dur?: num
   dur = 60,
 }) => {
   return (
-    <Sequence from={at} durationInFrames={dur} layout="none">
+    <Sequence from={Math.max(0, Math.round(at))} durationInFrames={dur} premountFor={90} style={{ pointerEvents: "none" }}>
       <Audio src={staticFile(`audio/sfx/${name}.wav`)} volume={vol} />
     </Sequence>
   );

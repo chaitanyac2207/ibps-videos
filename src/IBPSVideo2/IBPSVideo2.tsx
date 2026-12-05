@@ -148,7 +148,7 @@ export const IBPSVideo2: React.FC<VideoProps> = ({ durations, voiceReady, subtit
                 <React.Fragment key={k}>
                   {sfxName && <Sfx name={sfxName} at={Math.max(0, sp.s - 2)} vol={sfxName === "chime" ? 0.15 : 0.11} dur={55} />}
                   {voiceReady && (
-                    <Sequence from={sp.s} durationInFrames={Math.max(1, sp.nextS - sp.s)} layout="none">
+                    <Sequence from={sp.s} durationInFrames={Math.max(1, sp.nextS - sp.s)} premountFor={90} style={{ pointerEvents: "none" }}>
                       <Audio src={staticFile(`audio/v2/vo/${s.id}_${String(k).padStart(2, "0")}.mp3`)} volume={1} />
                     </Sequence>
                   )}
@@ -164,10 +164,15 @@ export const IBPSVideo2: React.FC<VideoProps> = ({ durations, voiceReady, subtit
   );
 };
 
-export const IBPSVideo2Root: React.FC = () => {
-  const durs = defaultDurations();
-  const totalFrames = durs.reduce((a, b) => a + b, 0);
+const defaultDurs = defaultDurations();
+export const DEFAULT_DURATION = defaultDurs.reduce((a, b) => a + b, 0);
+export const DEFAULT_PROPS: VideoProps = {
+  durations: defaultDurs,
+  voiceReady: true,
+  subtitles: true,
+};
 
+export const IBPSVideo2Root: React.FC = () => {
   return (
     <Composition
       id="CrackIBPSPO-Video2"
@@ -175,14 +180,8 @@ export const IBPSVideo2Root: React.FC = () => {
       width={W}
       height={H}
       fps={FPS}
-      durationInFrames={totalFrames}
-      defaultProps={
-        {
-          durations: durs,
-          voiceReady: true,
-          subtitles: true,
-        } satisfies VideoProps
-      }
+      durationInFrames={DEFAULT_DURATION}
+      defaultProps={DEFAULT_PROPS}
     />
   );
 };

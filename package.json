@@ -24,7 +24,8 @@
   },
   "scripts": {
     "dev": "remotion studio",
-    "build": "remotion bundle",
+    "build": "node scripts/build_web.mjs",
+    "build:studio": "remotion bundle --out-dir=build --public-path=\"./\"",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"
   },
