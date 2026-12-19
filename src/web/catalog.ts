@@ -63,6 +63,14 @@ export const COURSE_CATALOG: CourseCatalogEntry[] = [
     loadModule: () => import("../IBPSVideo2") as unknown as Promise<CourseModule>,
   },
   {
+    id: "CrackIBPSPO-Video2-Visual",
+    shortLabel: "V2 Visual",
+    title: "Video 2 Visual: 62-Min Zero-to-Top Visual & Vedic Maths Masterclass",
+    audioFolder: "v2_visual",
+    exportName: "IBPSVideo2Visual",
+    loadModule: () => import("../IBPSVideo2Visual") as unknown as Promise<CourseModule>,
+  },
+  {
     id: "CrackIBPSPO-Video3",
     shortLabel: "V3",
     title: "Video 3: Simplification & Approximation",
