@@ -10,6 +10,8 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.542",
+    "@remotion/media": "4.0.542",
+    "@remotion/player": "4.0.542",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.542"
@@ -25,6 +27,7 @@
   "scripts": {
     "dev": "remotion studio",
     "build": "node scripts/build_web.mjs",
+    "check:mobile": "node scripts/check_mobile_audio.mjs",
     "build:studio": "remotion bundle --out-dir=build --public-path=\"./\"",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"

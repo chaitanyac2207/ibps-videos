@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Audio, Composition, Sequence, interpolate, interpolateColors, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Composition, Sequence, interpolate, interpolateColors, staticFile, useCurrentFrame } from "remotion";
+import { Audio } from "@remotion/media";
 import { SCENES } from "./script";
 import { C, FONT, FPS, H, W } from "./theme";
 import { VideoProps, cuesFor, defaultDurations, lineSpans } from "./timing";

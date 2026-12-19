@@ -2,6 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { rspack } from "@rspack/core";
+import { verifyMobileAudioSafety } from "./check_mobile_audio.mjs";
+
+verifyMobileAudioSafety();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
