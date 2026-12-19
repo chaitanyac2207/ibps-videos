@@ -514,14 +514,14 @@ export const App: React.FC = () => {
   );
 
   const handleJumpScene = useCallback(
-    (sceneIdx: number) => {
+    (sceneIdx: number, e: React.SyntheticEvent) => {
       const player = playerRef.current;
       const startFrame = sceneStarts[sceneIdx];
       if (!player || startFrame === undefined) return;
       setCurrentScene(sceneIdx);
       setCurrentFrame(startFrame);
       player.seekTo(startFrame);
-      player.play();
+      player.play(e);
     },
     [sceneStarts]
   );
@@ -656,12 +656,13 @@ export const App: React.FC = () => {
                   compositionHeight={course.height}
                   fps={course.fps}
                   playbackRate={playbackRate}
+                  preservePitch
                   style={{ width: "100%", height: "100%" }}
                   controls={false}
                   clickToPlay={false}
                   doubleClickToFullscreen={false}
                   allowFullscreen={false}
-                  numberOfSharedAudioTags={8}
+                  numberOfSharedAudioTags={0}
                   defaultPremountInSeconds={3}
                   audioLatencyHint="playback"
                   bufferStateDelayInMilliseconds={250}
@@ -855,7 +856,7 @@ export const App: React.FC = () => {
                   key={sc.id}
                   type="button"
                   className={`chapter-item ${idx === currentScene ? "chapter-item-active" : ""}`}
-                  onClick={() => handleJumpScene(idx)}
+                  onClick={(e) => handleJumpScene(idx, e)}
                 >
                   <span className="chapter-num">{idx + 1}</span>
                   <div className="chapter-info">
