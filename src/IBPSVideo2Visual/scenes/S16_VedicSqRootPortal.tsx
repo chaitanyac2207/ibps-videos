@@ -1,8 +1,9 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
+import { VedicSquareRootSplitterDiagram } from "../vedicDiagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
 
 const PAIRINGS = [
   { ends: "1", opts: "1 or 9" },
@@ -19,6 +20,12 @@ export const S16_VedicSqRootPortal: React.FC<{ dur: number }> = () => {
 
   const phase = reached("pause_sr") ? "TRY" : reached("sr_ex1_a") ? "VEDIC" : "WHAT";
   const ring = pauseRing("pause_sr", "ans_sr", 12);
+
+  const srMode: "exact_step1" | "exact_step2" | "nonperf" = reached("sr_nonperf")
+    ? "nonperf"
+    : reached("sr_ex1_b")
+    ? "exact_step2"
+    : "exact_step1";
 
   return (
     <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 16 }}>
@@ -48,20 +55,8 @@ export const S16_VedicSqRootPortal: React.FC<{ dur: number }> = () => {
         </div>
       )}
 
-      {/* Traced Decoder 1,369 & Non-Perfect Linear Est √7,990 */}
-      {reached("sr_ex1_a") && !reached("pause_sr") && (
-        <MathTraceBoard
-          badge="2-WINDOW VILOKANAM SQUARE ROOT DECODER"
-          prompt={reached("sr_nonperf") ? "Non-Perfect Estimate: √7,990 ≈ ?" : "Decode Exact √1,369 in 3 Seconds"}
-          accent={C.gold}
-          greenGlow={reached("sr_ex1_b") || reached("sr_nonperf")}
-          rows={[
-            { id: "w1", tag: "WINDOW 1", expr: "Cover 69 → 13 lies between 3²(9) and 4²(16) ⇒ Tens = 3", tone: "sky", revealed: reached("sr_ex1_a") && !reached("sr_nonperf") },
-            { id: "w2", tag: "WINDOW 2", expr: "Last 9 → 33 or 37 | Compare 35² = 1,225 (< 1,369) ⇒ Pick 37 ✓", tone: "green", revealed: reached("sr_ex1_b") && !reached("sr_nonperf"), active: !reached("sr_nonperf") },
-            { id: "np", tag: "APPROX EST", expr: "90² = 8,100 (Gap −110) → Gap ÷ (2×90) = −110÷180 ≈ −0.6 ⇒ 89.4 ✓", note: "Works for any non-square!", tone: "green", revealed: reached("sr_nonperf"), active: reached("sr_nonperf") },
-          ]}
-        />
-      )}
+      {/* Visual Split-Box Square Root Decoder & Non-Perfect Formula */}
+      {reached("sr_ex1_a") && !reached("pause_sr") && <VedicSquareRootSplitterDiagram mode={srMode} />}
 
       {/* Pause & Try */}
       {reached("pause_sr") && (

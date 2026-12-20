@@ -1,8 +1,9 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
+import { VedicWave11Diagram } from "../vedicDiagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
 
 export const S08_Vedic11And12: React.FC<{ dur: number }> = () => {
   const f = useCurrentFrame();
@@ -10,6 +11,14 @@ export const S08_Vedic11And12: React.FC<{ dur: number }> = () => {
 
   const phase = reached("pause_11") ? "TRY" : reached("m11_ex1") ? "VEDIC" : reached("m11_shift") ? "WHY" : "WHAT";
   const ring = pauseRing("pause_11", "ans_11", 12);
+
+  const waveMode: "45x11" | "86x11" | "352x11" | "34x12" = reached("m12_ex")
+    ? "34x12"
+    : reached("m11_ex3")
+    ? "352x11"
+    : reached("m11_ex2")
+    ? "86x11"
+    : "45x11";
 
   return (
     <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 16 }}>
@@ -29,28 +38,15 @@ export const S08_Vedic11And12: React.FC<{ dur: number }> = () => {
             </div>
             {reached("m11_shift") && (
               <div style={{ maxWidth: 460, fontSize: 21, fontWeight: 800, color: C.sub, lineHeight: 1.45 }}>
-                Shifting 1 column left places each digit directly above its right neighbor — so Keep Ends & Add Neighbors!
+                Shifting 1 column left places each digit directly above its right neighbor — so Keep Ends &amp; Add Neighbors!
               </div>
             )}
           </div>
         </GlowCard>
       )}
 
-      {/* Progressive ×11 and ×12 Examples */}
-      {reached("m11_ex1") && !reached("pause_11") && (
-        <MathTraceBoard
-          badge="VISUAL NEIGHBOR WAVE • 1 BEAT AT A TIME"
-          prompt="2-Digit, Carry Bubble, 3-Digit & ×12 Extension"
-          accent={C.teal}
-          greenGlow={reached("m12_ex")}
-          rows={[
-            { id: "e1", tag: "45 × 11", expr: "4 | (4+5) | 5 = 495 ✓", note: "Keep corners, sum pair", tone: "teal", revealed: reached("m11_ex1") },
-            { id: "e2", tag: "86 × 11 CARRY", expr: "8 | (8+6=14) | 6 → Bubble +1 floats left ⇒ 946 ✓", note: "Carry +1 left", tone: "gold", revealed: reached("m11_ex2") },
-            { id: "e3", tag: "352 × 11", expr: "3 | (3+5=8) | (5+2=7) | 2 = 3,872 ✓", note: "Adjacent pair wave", tone: "sky", revealed: reached("m11_ex3") },
-            { id: "e4", tag: "34 × 12 RULE", expr: "Double each digit + right neighbor: 3 | (6+4=10) | 8 ⇒ 408 ✓", note: "12 = 10 + 2!", tone: "green", revealed: reached("m12_ex"), active: reached("m12_ex") },
-          ]}
-        />
-      )}
+      {/* Visual Box & V-Arrow Neighbor Wave Diagram */}
+      {reached("m11_ex1") && !reached("pause_11") && <VedicWave11Diagram mode={waveMode} />}
 
       {/* Pause & Try */}
       {reached("pause_11") && (

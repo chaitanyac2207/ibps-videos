@@ -2,7 +2,37 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
+
+const StepPipelineCard: React.FC<{
+  badge: string;
+  prompt: string;
+  boxes: Array<{ label: string; value: string; col: string; soft: string }>;
+  finalValue: string;
+}> = ({ badge, prompt, boxes, finalValue }) => (
+  <div style={{ background: "#FFFFFF", border: `2.5px solid ${C.emerald}`, borderRadius: 24, padding: "22px 28px", boxShadow: `0 16px 40px ${C.emeraldGlow}` }}>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+      <span style={{ background: C.emerald, color: "#FFFFFF", fontSize: 12.5, fontWeight: 900, padding: "5px 14px", borderRadius: 10 }}>{badge}</span>
+      <span style={{ fontFamily: MONO, fontSize: 25, fontWeight: 900, color: C.ink }}>{prompt}</span>
+    </div>
+    <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+      {boxes.map((b, i) => (
+        <React.Fragment key={b.label}>
+          <div style={{ flex: 1, background: b.soft, border: `2px solid ${b.col}`, borderRadius: 16, padding: "14px 16px", textAlign: "center" }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: b.col }}>{b.label}</div>
+            <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.ink, marginTop: 6 }}>{b.value}</div>
+          </div>
+          {i < boxes.length - 1 && <span style={{ fontFamily: MONO, fontSize: 28, fontWeight: 900, color: C.muted }}>→</span>}
+        </React.Fragment>
+      ))}
+      <span style={{ fontFamily: MONO, fontSize: 28, fontWeight: 900, color: C.emerald }}>⇒</span>
+      <div style={{ minWidth: 165, background: C.emeraldSoft, border: `3px solid ${C.emerald}`, borderRadius: 16, padding: "14px 18px", textAlign: "center" }}>
+        <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>SOLVED</div>
+        <div style={{ fontFamily: MONO, fontSize: 30, fontWeight: 900, color: "#065F46", marginTop: 4 }}>{finalValue}</div>
+      </div>
+    </div>
+  </div>
+);
 
 export const S23_RealExamLab: React.FC<{ dur: number }> = () => {
   const f = useCurrentFrame();
@@ -25,62 +55,77 @@ export const S23_RealExamLab: React.FC<{ dur: number }> = () => {
       )}
 
       {reached("exl_q1") && !reached("exl_q2") && (
-        <MathTraceBoard
+        <StepPipelineCard
           badge="EXAM 1 • PRELIMS SIMPLIFICATION (15 SECONDS)"
           prompt="25 × 36 ÷ 15 + 14² = ?"
-          greenGlow
-          rows={[
-            { id: "e1", tag: "FRIENDLY ×25", expr: "25 × 36 = 900 → ÷ 15 = 60", tone: "teal", revealed: true },
-            { id: "e2", tag: "+ 14² RECALL", expr: "60 + 196 = 256 ✓", tone: "green", revealed: true, active: true },
+          boxes={[
+            { label: "FRIENDLY ×25", value: "25 × 36 = 900", col: C.teal, soft: C.tealSoft },
+            { label: "CLEAN DIVIDE", value: "900 ÷ 15 = 60", col: C.sky, soft: C.skySoft },
+            { label: "+ 14² RECALL", value: "60 + 196", col: C.gold, soft: C.goldSoft },
           ]}
+          finalValue="256 ✓"
         />
       )}
 
       {reached("exl_q2") && !reached("exl_q3") && (
-        <MathTraceBoard
+        <StepPipelineCard
           badge="EXAM 2 • MISSING '?' REVERSAL FLOW"
           prompt="12.5% of ? = 3/8 of 640 + 18 × 5"
-          greenGlow
-          rows={[
-            { id: "e3", tag: "RIGHT SIDE", expr: "(3/8 × 640 = 240) + (18 × 5 = 90) = 330", tone: "sky", revealed: true },
-            { id: "e4", tag: "1/8 REVERSE", expr: "(1/8) × ? = 330 ⇒ ? = 330 × 8 = 2,640 ✓", tone: "green", revealed: true, active: true },
+          boxes={[
+            { label: "RIGHT TERMS", value: "(3/8)×640 = 240  +  90", col: C.sky, soft: C.skySoft },
+            { label: "RIGHT TOTAL", value: "= 330", col: C.teal, soft: C.tealSoft },
+            { label: "1/8 REVERSE", value: "330 × 8", col: C.purple, soft: C.purpleSoft },
           ]}
+          finalValue="2,640 ✓"
         />
       )}
 
       {reached("exl_q3") && !reached("exl_q4") && (
-        <MathTraceBoard
-          badge="EXAM 3 • NUMBER SERIES CUBE LADDER (6 SECONDS)"
-          prompt="2,  9,  28,  65,  126,  ?"
-          greenGlow
-          rows={[
-            { id: "e5", tag: "CUBE PATTERN", expr: "1³+1,  2³+1,  3³+1,  4³+1,  5³+1", tone: "purple", revealed: true },
-            { id: "e6", tag: "NEXT TERM", expr: "6³ + 1 = 216 + 1 = 217 ✓", tone: "green", revealed: true, active: true },
-          ]}
-        />
+        <GlowCard greenGlow>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+            <span style={{ background: C.emerald, color: "#FFFFFF", fontSize: 12.5, fontWeight: 900, padding: "5px 14px", borderRadius: 10 }}>EXAM 3 • CUBE-GAP SERIES (6 SECONDS)</span>
+            <span style={{ fontFamily: MONO, fontSize: 25, fontWeight: 900, color: C.ink }}>2,  9,  28,  65,  126,  ?</span>
+          </div>
+          <div style={{ display: "flex", gap: 12 }}>
+            {[
+              { term: "2", rule: "1³ + 1", col: C.teal },
+              { term: "9", rule: "2³ + 1", col: C.teal },
+              { term: "28", rule: "3³ + 1", col: C.sky },
+              { term: "65", rule: "4³ + 1", col: C.sky },
+              { term: "126", rule: "5³ + 1", col: C.purple },
+              { term: "217 ✓", rule: "6³ + 1", col: C.emerald },
+            ].map((item, idx) => (
+              <div key={item.term} style={{ flex: 1, background: idx === 5 ? C.emeraldSoft : "#F8FAFC", border: `2.5px solid ${item.col}`, borderRadius: 15, padding: "14px 8px", textAlign: "center" }}>
+                <div style={{ fontFamily: MONO, fontSize: 28, fontWeight: 900, color: idx === 5 ? C.emerald : C.ink }}>{item.term}</div>
+                <div style={{ fontFamily: MONO, fontSize: 16, fontWeight: 900, color: item.col, marginTop: 6 }}>{item.rule}</div>
+              </div>
+            ))}
+          </div>
+        </GlowCard>
       )}
 
       {reached("exl_q4") && !reached("exl_q5") && (
-        <MathTraceBoard
+        <StepPipelineCard
           badge="EXAM 4 • MAINS DATA INTERPRETATION % RISE"
-          prompt="Revenue Jumps From ₹480 Cr → ₹600 Cr (% Increase?)"
-          greenGlow
-          rows={[
-            { id: "e7", tag: "GAP OVER BASE", expr: "(600 − 480) / 480 = 120 / 480", tone: "sky", revealed: true },
-            { id: "e8", tag: "FRACTION TABLE", expr: "1/4 = 25% ✓  [Zero long division!]", tone: "green", revealed: true, active: true },
+          prompt="Revenue ₹480 Cr → ₹600 Cr (% Rise?)"
+          boxes={[
+            { label: "STEP 1 • JUMP", value: "600 − 480 = +120", col: C.sky, soft: C.skySoft },
+            { label: "STEP 2 • RATIO", value: "120 / 480 = 1 / 4", col: C.purple, soft: C.purpleSoft },
           ]}
+          finalValue="25% ✓"
         />
       )}
 
       {reached("exl_q5") && !reached("pause_exl") && (
-        <MathTraceBoard
+        <StepPipelineCard
           badge="EXAM 5 • MAINS CHAIN (VILOKANAM + CUBES + SQUARES)"
           prompt="√4,225 + ∛5,832 + 12² = ?"
-          greenGlow
-          rows={[
-            { id: "e9", tag: "3 INSTANT HITS", expr: "65 (6×7|25)  +  18 (5,832: 2⇄8)  +  144 (12²)", tone: "purple", revealed: true },
-            { id: "e10", tag: "12s SOLVED", expr: "65 + 18 + 144 = 227 ✓", tone: "green", revealed: true, active: true },
+          boxes={[
+            { label: "TAIL-5 ROOT", value: "√4,225 = 65", col: C.teal, soft: C.tealSoft },
+            { label: "2⇄8 CUBE ROOT", value: "∛5,832 = 18", col: C.purple, soft: C.purpleSoft },
+            { label: "SQUARE RECALL", value: "12² = 144", col: C.gold, soft: C.goldSoft },
           ]}
+          finalValue="227 ✓"
         />
       )}
 

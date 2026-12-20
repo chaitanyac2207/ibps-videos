@@ -3,7 +3,7 @@ import { useCurrentFrame } from "remotion";
 import { JumpHop, NikhilamComplementDiagram, NumberLineJumpDiagram } from "../diagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
 
 export const S03_VedicSubtraction: React.FC<{ dur: number }> = () => {
   const f = useCurrentFrame();
@@ -23,7 +23,7 @@ export const S03_VedicSubtraction: React.FC<{ dur: number }> = () => {
     <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 16 }}>
       <PhaseRibbon activePhase={phase} vedicName="NIKHILAM (9 & 10)" />
 
-      {/* Vedic Nikhilam Introduction + Visual Proof + Column Machine */}
+      {/* Vedic Nikhilam Introduction + Proof + Visual Column Boxes */}
       {!reached("sub_j1") && !reached("pause_sub") && (
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           {reached("nik_proof") && !reached("nik_c1") && (
@@ -35,7 +35,7 @@ export const S03_VedicSubtraction: React.FC<{ dur: number }> = () => {
             </GlowCard>
           )}
 
-          {(!reached("nik_money") || reached("nik_c1")) && !reached("nik_money") && (
+          {!reached("nik_money") && (
             <NikhilamComplementDiagram
               topNumLabel="10,000"
               digits={["4", "3", "8", "6"]}
@@ -44,32 +44,64 @@ export const S03_VedicSubtraction: React.FC<{ dur: number }> = () => {
             />
           )}
 
-          {reached("nik_money") && (
-            <MathTraceBoard
-              badge="REAL LIFE & GENERAL CASE"
-              prompt="Apply Nikhilam Beyond Powers of 10"
-              accent={C.purple}
-              greenGlow={reached("nik_edge")}
-              rows={[
-                {
-                  id: "m1",
-                  tag: "SHOP BILL",
-                  expr: "₹500.00 − ₹234.68 → (5−2−1) | 9−3 | 9−4 | 9−6 | 10−8 = ₹265.32 ✓",
-                  note: "No borrow headaches!",
-                  tone: "purple",
-                  revealed: reached("nik_money"),
-                },
-                {
-                  id: "m2",
-                  tag: "GENERAL 8,000",
-                  expr: "8,000 − 3,427 → (8−3−1 = 4) | 9−4(5) | 9−2(7) | 10−7(3) = 4,573 ✓",
-                  note: "Reduce left digit by 1",
-                  tone: "green",
-                  revealed: reached("nik_edge"),
-                  active: reached("nik_edge"),
-                },
-              ]}
-            />
+          {/* Visual Column-Box Shop Money & General Prefix Subtraction */}
+          {reached("nik_money") && !reached("nik_edge") && (
+            <div style={{ background: "#FFFFFF", border: `2.5px solid ${C.purple}`, borderRadius: 24, padding: "20px 26px", boxShadow: "0 14px 36px rgba(124,58,237,0.14)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+                <span style={{ background: C.purple, color: "#FFFFFF", fontSize: 12.5, fontWeight: 900, padding: "5px 14px", borderRadius: 10 }}>
+                  SHOP BILL CHANGE • ₹500.00 − ₹234.68
+                </span>
+                <span style={{ fontFamily: MONO, fontSize: 24, fontWeight: 900, color: C.emerald }}>₹265.32 ✓</span>
+              </div>
+              <div style={{ display: "flex", justifyContent: "center", gap: 16 }}>
+                {[
+                  { top: "5−1 = 4", sub: "2", res: "2", col: C.sky, tag: "LEFT − 1" },
+                  { top: "9", sub: "3", res: "6", col: C.purple, tag: "FROM 9" },
+                  { top: "9", sub: "4", res: "5", col: C.purple, tag: "FROM 9" },
+                  { top: "9", sub: "6", res: "3", col: C.purple, tag: "FROM 9" },
+                  { top: "10", sub: "8", res: "2", col: C.coral, tag: "LAST 10" },
+                ].map((c, idx) => (
+                  <div key={idx} style={{ width: 132, borderRadius: 16, padding: "12px 10px", background: "#F0FDF4", border: `2px solid ${c.col}`, textAlign: "center" }}>
+                    <div style={{ fontSize: 11, fontWeight: 900, color: c.col }}>{c.tag}</div>
+                    <div style={{ fontFamily: MONO, fontSize: 24, fontWeight: 900, color: c.col, marginTop: 4 }}>{c.top}</div>
+                    <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 800, color: C.sub }}>− {c.sub}</div>
+                    <div style={{ width: "80%", height: 2, background: C.border, margin: "6px auto" }} />
+                    <div style={{ width: 48, height: 46, margin: "0 auto", borderRadius: 12, background: C.emerald, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: MONO, fontSize: 28, fontWeight: 900 }}>
+                      {c.res}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {reached("nik_edge") && (
+            <div style={{ background: "#FFFFFF", border: `2.5px solid ${C.emerald}`, borderRadius: 24, padding: "20px 26px", boxShadow: `0 14px 36px ${C.emeraldGlow}` }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+                <span style={{ background: C.emerald, color: "#FFFFFF", fontSize: 12.5, fontWeight: 900, padding: "5px 14px", borderRadius: 10 }}>
+                  GENERAL THOUSANDS RULE • 8,000 − 3,427
+                </span>
+                <span style={{ fontFamily: MONO, fontSize: 24, fontWeight: 900, color: C.emerald }}>4,573 ✓</span>
+              </div>
+              <div style={{ display: "flex", justifyContent: "center", gap: 20 }}>
+                {[
+                  { top: "8−1 = 7", sub: "3", res: "4", col: C.sky, tag: "LEFT − 1" },
+                  { top: "9", sub: "4", res: "5", col: C.purple, tag: "FROM 9" },
+                  { top: "9", sub: "2", res: "7", col: C.purple, tag: "FROM 9" },
+                  { top: "10", sub: "7", res: "3", col: C.coral, tag: "LAST 10" },
+                ].map((c, idx) => (
+                  <div key={idx} style={{ width: 152, borderRadius: 16, padding: "12px 10px", background: "#F0FDF4", border: `2px solid ${c.col}`, textAlign: "center" }}>
+                    <div style={{ fontSize: 11.5, fontWeight: 900, color: c.col }}>{c.tag}</div>
+                    <div style={{ fontFamily: MONO, fontSize: 26, fontWeight: 900, color: c.col, marginTop: 4 }}>{c.top}</div>
+                    <div style={{ fontFamily: MONO, fontSize: 24, fontWeight: 800, color: C.sub }}>− {c.sub}</div>
+                    <div style={{ width: "80%", height: 2, background: C.border, margin: "6px auto" }} />
+                    <div style={{ width: 54, height: 48, margin: "0 auto", borderRadius: 12, background: C.emerald, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: MONO, fontSize: 30, fontWeight: 900 }}>
+                      {c.res}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           )}
         </div>
       )}

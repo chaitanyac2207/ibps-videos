@@ -1,8 +1,9 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
+import { VedicCubeRootSplitterDiagram } from "../vedicDiagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
 
 export const S17_VedicCubeRoot: React.FC<{ dur: number }> = () => {
   const f = useCurrentFrame();
@@ -10,6 +11,12 @@ export const S17_VedicCubeRoot: React.FC<{ dur: number }> = () => {
 
   const phase = reached("pause_cr") ? "TRY" : reached("cr_ex1_a") ? "VEDIC" : "WHAT";
   const ring = pauseRing("pause_cr", "ans_cr", 12);
+
+  const crMode: "6859_left" | "6859_done" | "5832_done" = reached("cr_ex2")
+    ? "5832_done"
+    : reached("cr_ex1_b")
+    ? "6859_done"
+    : "6859_left";
 
   return (
     <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 16 }}>
@@ -47,20 +54,8 @@ export const S17_VedicCubeRoot: React.FC<{ dur: number }> = () => {
         </div>
       )}
 
-      {/* 3-Digit Curtain Shield Examples */}
-      {reached("cr_ex1_a") && !reached("pause_cr") && (
-        <MathTraceBoard
-          badge="3-DIGIT CURTAIN + SWAP MIRROR"
-          prompt="Cover Last 3 Digits → Bracket Left Group → Flip Last Digit"
-          accent={C.purple}
-          greenGlow={reached("cr_ex1_b") || reached("cr_ex2")}
-          rows={[
-            { id: "c1", tag: "COVER 3 DIGITS", expr: "∛6,[859] → Left = 6", note: "Between 1³(1) and 2³(8)", tone: "sky", revealed: reached("cr_ex1_a") },
-            { id: "c2", tag: "∛6,859 SOLVED", expr: "Tens = 1  |  Last 9 stays 9  ⇒  19 ✓", tone: "green", revealed: reached("cr_ex1_b") },
-            { id: "c3", tag: "∛5,832 (SWAP)", expr: "Cover 832 → 5 (1³..2³ ⇒ 1)  |  Last 2 ⇄ 8  ⇒  18 ✓", tone: "green", revealed: reached("cr_ex2"), active: reached("cr_ex2") },
-          ]}
-        />
-      )}
+      {/* Visual 3-Digit Curtain Shield & Swap Portal Splitter */}
+      {reached("cr_ex1_a") && !reached("pause_cr") && <VedicCubeRootSplitterDiagram mode={crMode} />}
 
       {/* Pause & Try */}
       {reached("pause_cr") && (

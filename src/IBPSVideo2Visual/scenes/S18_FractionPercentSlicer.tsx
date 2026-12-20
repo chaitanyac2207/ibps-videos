@@ -1,6 +1,7 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { FractionBarSlicerDiagram } from "../diagrams";
+import { FractionCrossCompareDiagram } from "../vedicDiagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
 import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
@@ -29,7 +30,7 @@ export const S18_FractionPercentSlicer: React.FC<{ dur: number }> = () => {
         </div>
       )}
 
-      {/* Family Multiples & Complete Families (1 Family Card at a time cleanly!) */}
+      {/* Family Multiples & Complete Families */}
       {reached("fp_fam1m") && !reached("fp_fam2") && (
         <MathTraceBoard
           badge="FAMILY 1 • EIGHTHS UNLOCKED BY 1/8 = 12.5%"
@@ -83,22 +84,8 @@ export const S18_FractionPercentSlicer: React.FC<{ dur: number }> = () => {
         />
       )}
 
-      {reached("fp_cmp") && !reached("pause_fp") && (
-        <GlowCard greenGlow style={{ textAlign: "center" }}>
-          <div style={{ fontSize: 13.5, fontWeight: 900, color: C.emerald }}>INSTANT CROSS-UP COMPARE • WHICH IS BIGGER?</div>
-          <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 48, marginTop: 14 }}>
-            <div style={{ padding: "14px 28px", borderRadius: 16, background: "#FFFFFF", border: `2px solid ${C.border}` }}>
-              <div style={{ fontFamily: MONO, fontSize: 34, fontWeight: 900, color: C.ink }}>5 / 9</div>
-              <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.muted, marginTop: 6 }}>5 × 7 = 35</div>
-            </div>
-            <div style={{ fontFamily: MONO, fontSize: 32, fontWeight: 900, color: C.emerald }}>&lt;</div>
-            <div style={{ padding: "14px 28px", borderRadius: 16, background: C.emeraldSoft, border: `3px solid ${C.emerald}` }}>
-              <div style={{ fontFamily: MONO, fontSize: 34, fontWeight: 900, color: C.emerald }}>4 / 7 ✓</div>
-              <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: "#065F46", marginTop: 6 }}>4 × 9 = 36 WINS!</div>
-            </div>
-          </div>
-        </GlowCard>
-      )}
+      {/* Visual Upward Cross-Arrow Fraction Compare */}
+      {reached("fp_cmp") && !reached("pause_fp") && <FractionCrossCompareDiagram />}
 
       {/* Pause & Try */}
       {reached("pause_fp") && (

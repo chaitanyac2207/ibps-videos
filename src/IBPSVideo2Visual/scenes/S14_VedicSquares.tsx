@@ -1,8 +1,9 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
+import { VedicFourSquarersDiagram } from "../vedicDiagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
 
 export const S14_VedicSquares: React.FC<{ dur: number }> = () => {
   const f = useCurrentFrame();
@@ -11,15 +12,16 @@ export const S14_VedicSquares: React.FC<{ dur: number }> = () => {
   const phase = reached("pause_vsq") ? "TRY" : reached("vsq_s1") ? "VEDIC" : "WHAT";
   const ring = pauseRing("pause_vsq", "ans_vsq", 12);
 
-  const activeSys = reached("vsq_s4") ? 4 : reached("vsq_s3") ? 3 : reached("vsq_s2") ? 2 : 1;
+  const activeSys: 1 | 2 | 3 | 4 = reached("vsq_s4") ? 4 : reached("vsq_s3") ? 3 : reached("vsq_s2") ? 2 : 1;
+  const subStep: 1 | 2 = (activeSys === 1 && reached("vsq_s1b")) || (activeSys === 2 && reached("vsq_s2b")) ? 2 : 1;
 
   return (
-    <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 16 }}>
+    <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 14 }}>
       <PhaseRibbon activePhase={phase} vedicName="4 VEDIC SQUARERS" />
 
-      {/* Progressive 1-System-at-a-Time Stage */}
+      {/* Progressive 1-System-at-a-Time Visual Box-and-Arrow Stage */}
       {!reached("pause_vsq") && (
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           {reached("vsq_s1") && (
             <div style={{ display: "flex", justifyContent: "center", gap: 12 }}>
               {[
@@ -56,57 +58,7 @@ export const S14_VedicSquares: React.FC<{ dur: number }> = () => {
             </GlowCard>
           )}
 
-          {reached("vsq_s1") && !reached("vsq_s2") && (
-            <MathTraceBoard
-              badge="SYSTEM 1 • VEDIC EKADHIKENA PURVENA (TAIL 5)"
-              prompt="(10n + 5)² = n(n + 1) | 25"
-              accent={C.purple}
-              greenGlow={reached("vsq_s1b")}
-              rows={[
-                { id: "q1", tag: "75²", expr: "(7 × 8 = 56) | 25 = 5,625 ✓", tone: "purple", revealed: true },
-                { id: "q2", tag: "145² (3-DIGIT)", expr: "(14 × 15 = 210) | 25 = 21,025 ✓", tone: "green", revealed: reached("vsq_s1b"), active: reached("vsq_s1b") },
-              ]}
-            />
-          )}
-
-          {reached("vsq_s2") && !reached("vsq_s3") && (
-            <MathTraceBoard
-              badge="SYSTEM 2 • NEAR 50 DIAL (ANCHOR = 25)"
-              prompt="(50 + d)² = (25 + d) | d²  [2-digit tail!]"
-              accent={C.teal}
-              greenGlow={reached("vsq_s2b")}
-              rows={[
-                { id: "q3", tag: "53² (d=+3)", expr: "(25 + 3 = 28) | (3² = 09) = 2,809 ✓", note: "Pad single-digit 9 → 09!", tone: "teal", revealed: true },
-                { id: "q4", tag: "48² (d=−2)", expr: "(25 − 2 = 23) | ((−2)² = 04) = 2,304 ✓", tone: "green", revealed: reached("vsq_s2b"), active: reached("vsq_s2b") },
-              ]}
-            />
-          )}
-
-          {reached("vsq_s3") && !reached("vsq_s4") && (
-            <MathTraceBoard
-              badge="SYSTEM 3 • NEAR 100 ANCHOR"
-              prompt="(100 + d)² = (N + d) | d²"
-              accent={C.gold}
-              greenGlow
-              rows={[
-                { id: "q5", tag: "104² (+4)", expr: "(104 + 4 = 108) | 16 = 10,816 ✓", tone: "sky", revealed: true },
-                { id: "q6", tag: "92² (−8)", expr: "(92 − 8 = 84) | 64 = 8,464 ✓", tone: "green", revealed: true, active: true },
-              ]}
-            />
-          )}
-
-          {reached("vsq_s4") && (
-            <MathTraceBoard
-              badge="SYSTEM 4 • UNIVERSAL SHIFT SEESAW"
-              prompt="a² = (a − b)(a + b) + b²  [Push to Round Zero]"
-              accent={C.purple}
-              greenGlow
-              rows={[
-                { id: "q7", tag: "77² (b=3)", expr: "(77 − 3)(77 + 3) + 3² = 74 × 80 + 9", note: "74×8 = 592 → 5,920", tone: "purple", revealed: true },
-                { id: "q8", tag: "RESULT", expr: "5,920 + 9 = 5,929 ✓", tone: "green", revealed: true, active: true },
-              ]}
-            />
-          )}
+          {reached("vsq_s1") && <VedicFourSquarersDiagram system={activeSys} subStep={subStep} />}
         </div>
       )}
 

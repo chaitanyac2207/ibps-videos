@@ -1,9 +1,10 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { Base100ArcDiagram } from "../diagrams";
+import { MixedBase100Diagram, VedicUrdhva3x3Diagram } from "../vedicDiagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
 
 export const S10_Vedic3x3Base100: React.FC<{ dur: number }> = () => {
   const f = useCurrentFrame();
@@ -12,49 +13,28 @@ export const S10_Vedic3x3Base100: React.FC<{ dur: number }> = () => {
   const phase = reached("pause_b100") ? "TRY" : reached("u3_b1") ? "VEDIC" : "WHAT";
   const ring = pauseRing("pause_b100", "ans_b100", 12);
 
+  const u3Step: 0 | 1 | 2 | 3 = reached("u3_b3") ? 3 : reached("u3_b2") ? 2 : reached("u3_b1") ? 1 : 0;
   const defStep: 0 | 1 | 2 | 3 = reached("b100_def2") ? 3 : reached("b100_def1") ? 2 : 1;
 
   return (
     <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 16 }}>
       <PhaseRibbon activePhase={phase} vedicName="3×3 & BASE-100 ARCS" />
 
-      {/* 3-Digit Crosswise Pyramid | -> X -> * -> X -> | */}
-      {!reached("b100_intro") && (
-        <MathTraceBoard
-          badge="VEDIC 3×3 SYMMETRY (| → ✕ → ✳ → ✕ → |)"
-          prompt="123 × 214 = ?"
-          accent={C.teal}
-          greenGlow={reached("u3_b3")}
-          rows={[
-            { id: "r1", tag: "BEATS 1 & 2", expr: "Right | (3×4=12 → 2, c1)  •  Right ✕ (8+3+1=12 → 2, c1)", tone: "teal", revealed: reached("u3_b1"), active: reached("u3_b1") && !reached("u3_b2") },
-            { id: "r2", tag: "BEAT 3 STAR ✳", expr: "(1×4) + (3×2) + (2×1) + c1 = 13 → 3, c1", note: "All 3 columns cross!", tone: "purple", revealed: reached("u3_b2"), active: reached("u3_b2") && !reached("u3_b3") },
-            { id: "r3", tag: "BEATS 4 & 5", expr: "Left ✕ (1×1+2×2+c1 = 6)  •  Left | (1×2 = 2) ⇒ 26,322 ✓", tone: "green", revealed: reached("u3_b3"), active: reached("u3_b3") },
-          ]}
-        />
-      )}
+      {/* Visual 3-Digit Crosswise Pyramid (| -> X -> * -> X -> |) */}
+      {!reached("b100_intro") && <VedicUrdhva3x3Diagram step={u3Step} />}
 
       {/* Nikhilam Base-100 Below (97 x 94) */}
       {reached("b100_intro") && !reached("b100_sur") && (
         <Base100ArcDiagram n1={97} n2={94} base={100} step={defStep} />
       )}
 
-      {/* Above 100 & Mixed Base */}
+      {/* Above 100 */}
       {reached("b100_sur") && !reached("b100_mix") && (
         <Base100ArcDiagram n1={104} n2={107} base={100} step={3} />
       )}
 
-      {reached("b100_mix") && !reached("pause_b100") && (
-        <MathTraceBoard
-          badge="EXPERT BONUS • ONE BELOW & ONE ABOVE 100"
-          prompt="98 × 103 = ?"
-          accent={C.purple}
-          greenGlow
-          rows={[
-            { id: "x1", tag: "SIGNED GAPS", expr: "98 (−2)  &  103 (+3) → Cross: 98 + 3 = 101", tone: "sky", revealed: true },
-            { id: "x2", tag: "NEG TAIL FIX", expr: "Tail = (−2)(+3) = −6 ⇒ Borrow 1 (100) from 101 → 100 | (100−6 = 94) ⇒ 10,094 ✓", note: "Pure Base-100 elegance!", tone: "green", revealed: true, active: true },
-          ]}
-        />
-      )}
+      {/* Mixed Base Visual Diagram (98 x 103) */}
+      {reached("b100_mix") && !reached("pause_b100") && <MixedBase100Diagram />}
 
       {/* Pause & Try */}
       {reached("pause_b100") && (

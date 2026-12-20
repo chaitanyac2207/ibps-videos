@@ -1,8 +1,9 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
+import { VedicFriendlyArrowDiagram } from "../vedicDiagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
 
 export const S07_VedicFriendlyMult: React.FC<{ dur: number }> = () => {
   const f = useCurrentFrame();
@@ -20,6 +21,16 @@ export const S07_VedicFriendlyMult: React.FC<{ dur: number }> = () => {
     : reached("fr_25")
     ? "×25 (÷4 ×100)"
     : "×5 (÷2 ×10)";
+
+  const diagramMode: "x5" | "x25" | "x125" | "x15" | "x99" = reached("fr_99")
+    ? "x99"
+    : reached("fr_15")
+    ? "x15"
+    : reached("fr_125")
+    ? "x125"
+    : reached("fr_25")
+    ? "x25"
+    : "x5";
 
   return (
     <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 16 }}>
@@ -55,9 +66,9 @@ export const S07_VedicFriendlyMult: React.FC<{ dur: number }> = () => {
         </div>
       )}
 
-      {/* Spotlight 1-Trick-at-a-Time Stage */}
+      {/* Visual Seesaw Arrow-and-Box Diagram 1 Trick at a Time */}
       {reached("fr_5") && !reached("pause_fr") && (
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div style={{ display: "flex", justifyContent: "center", gap: 10 }}>
             {["×5 (÷2 ×10)", "×25 (÷4 ×100)", "×125 (÷8 ×1k)", "×15 (10+HALF)", "×9 / ×99"].map((lbl) => {
               const on = lbl === activeTrick;
@@ -68,58 +79,7 @@ export const S07_VedicFriendlyMult: React.FC<{ dur: number }> = () => {
               );
             })}
           </div>
-
-          {!reached("fr_25") && (
-            <MathTraceBoard
-              badge="SEESAW TRICK 1 • ×5"
-              prompt="64 × 5 = ?"
-              greenGlow
-              rows={[{ id: "s5", tag: "HALVE & ×10", expr: "(64 ÷ 2) × (5 × 2) = 32 × 10 = 320 ✓", tone: "green", revealed: true, active: true }]}
-            />
-          )}
-
-          {reached("fr_25") && !reached("fr_125") && (
-            <MathTraceBoard
-              badge="SEESAW TRICK 2 • ×25"
-              prompt="52 × 25 = ?"
-              greenGlow
-              rows={[
-                { id: "s25", tag: "÷4 THEN ×100", expr: "(52 ÷ 4) × 100 = 13 × 100 = 1,300 ✓", note: "Rem .25/.50/.75 if uneven", tone: "green", revealed: true, active: true },
-              ]}
-            />
-          )}
-
-          {reached("fr_125") && !reached("fr_15") && (
-            <MathTraceBoard
-              badge="SEESAW TRICK 3 • ×125"
-              prompt="88 × 125 = ?"
-              greenGlow
-              rows={[{ id: "s125", tag: "÷8 THEN ×1k", expr: "(88 ÷ 8) × 1,000 = 11 × 1,000 = 11,000 ✓", tone: "green", revealed: true, active: true }]}
-            />
-          )}
-
-          {reached("fr_15") && !reached("fr_99") && (
-            <MathTraceBoard
-              badge="EXAM BONUS • ×15 = ×10 + HALF"
-              prompt="36 × 15 = ?"
-              accent={C.purple}
-              greenGlow
-              rows={[{ id: "s15", tag: "ADD HALF", expr: "360 (×10) + 180 (half) = 540 ✓", note: "Mental in 2 seconds!", tone: "green", revealed: true, active: true }]}
-            />
-          )}
-
-          {reached("fr_99") && (
-            <MathTraceBoard
-              badge="PEELER TRICK • 9 = 10−1 | 99 = 100−1"
-              prompt="Subtract Original Once From Clean 10/100"
-              accent={C.gold}
-              greenGlow
-              rows={[
-                { id: "s9", tag: "×9", expr: "73 × 9 = 730 − 73 = 657 ✓", tone: "sky", revealed: true },
-                { id: "s99", tag: "×99", expr: "67 × 99 = 6,700 − 67 = 6,633 ✓", tone: "green", revealed: true, active: true },
-              ]}
-            />
-          )}
+          <VedicFriendlyArrowDiagram mode={diagramMode} />
         </div>
       )}
 

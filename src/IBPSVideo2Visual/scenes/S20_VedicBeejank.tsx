@@ -37,15 +37,46 @@ export const S20_VedicBeejank: React.FC<{ dur: number }> = () => {
         <BeejankWheelDiagram aStr="23" bStr="47" prodStr="1,081" dsA={5} dsB={2} dsProd={1} stage={wheelStage} />
       )}
 
-      {/* Unit-Digit Filter + Exact-Only Warning */}
+      {/* Visual Unit-Digit Filter Diagram + Warning */}
       {reached("bj_unit") && !reached("pause_bj") && (
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <GlowCard greenGlow>
-            <div style={{ fontSize: 13.5, fontWeight: 900, color: C.emerald }}>SUPER COMBO • UNIT DIGIT OPTION FILTER</div>
-            <div style={{ fontFamily: MONO, fontSize: 26, fontWeight: 900, color: C.ink, marginTop: 8 }}>
-              37 × 43 → Ends in 7 × 3 = 1  ⇒  In [1590, 1591, 1623, 1565] pick 1,591 ✓!
+          <div style={{ display: "flex", gap: 20, background: "#FFFFFF", border: `2.5px solid ${C.emerald}`, borderRadius: 22, padding: "18px 26px", alignItems: "center" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+              <div style={{ padding: "12px 18px", borderRadius: 14, background: C.goldSoft, border: `2px solid ${C.gold}`, fontFamily: MONO, fontSize: 30, fontWeight: 900, color: C.ink }}>
+                3<span style={{ color: C.emerald, textDecoration: "underline" }}>7</span>
+              </div>
+              <span style={{ fontFamily: MONO, fontSize: 28, fontWeight: 900, color: C.purple }}>×</span>
+              <div style={{ padding: "12px 18px", borderRadius: 14, background: C.goldSoft, border: `2px solid ${C.gold}`, fontFamily: MONO, fontSize: 30, fontWeight: 900, color: C.ink }}>
+                4<span style={{ color: C.emerald, textDecoration: "underline" }}>3</span>
+              </div>
+              <span style={{ fontFamily: MONO, fontSize: 28, fontWeight: 900, color: C.emerald }}>⇒ Ends in ...1!</span>
             </div>
-          </GlowCard>
+
+            <div style={{ flex: 1, display: "flex", justifyContent: "flex-end", gap: 10 }}>
+              {[
+                { v: "1,590", ok: false },
+                { v: "1,591 ✓", ok: true },
+                { v: "1,623", ok: false },
+                { v: "1,565", ok: false },
+              ].map((opt) => (
+                <div
+                  key={opt.v}
+                  style={{
+                    padding: "10px 16px",
+                    borderRadius: 12,
+                    background: opt.ok ? C.emerald : "#F1F5F9",
+                    color: opt.ok ? "#FFFFFF" : C.muted,
+                    fontFamily: MONO,
+                    fontSize: 20,
+                    fontWeight: 900,
+                    textDecoration: opt.ok ? "none" : "line-through",
+                  }}
+                >
+                  {opt.v}
+                </div>
+              ))}
+            </div>
+          </div>
 
           {reached("bj_warn") && (
             <GlowCard glowColor={C.coral} style={{ background: C.coralSoft }}>

@@ -1,8 +1,9 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
+import { VedicDivisionCancelDiagram } from "../vedicDiagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
 
 export const S12_FastDivisionCancel: React.FC<{ dur: number }> = () => {
   const f = useCurrentFrame();
@@ -11,38 +12,22 @@ export const S12_FastDivisionCancel: React.FC<{ dur: number }> = () => {
   const phase = reached("pause_divc") ? "TRY" : reached("canc_1") ? "EXAM" : "VEDIC";
   const ring = pauseRing("pause_divc", "ans_divc", 12);
 
+  const divMode: "div5" | "div25" | "split18" | "scissors_warn" | "scissors_cut" = reached("canc_2")
+    ? "scissors_cut"
+    : reached("canc_1")
+    ? "scissors_warn"
+    : reached("div_split")
+    ? "split18"
+    : reached("div_25")
+    ? "div25"
+    : "div5";
+
   return (
     <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 16 }}>
       <PhaseRibbon activePhase={phase} vedicName="FLIP LENS & SCISSORS" />
 
-      {/* Division Reverse Scaling Lens */}
-      {!reached("canc_1") && (
-        <MathTraceBoard
-          badge="REVERSE GEAR DIVISION • NEVER LONG DIVIDE 5, 25 OR 18"
-          prompt="Flip Division Into Easy Multiplication"
-          accent={C.teal}
-          greenGlow={reached("div_split")}
-          rows={[
-            { id: "d1", tag: "÷5 = ×2 ÷10", expr: "640 ÷ 5 → (640 × 2) ÷ 10 = 1,280 ÷ 10 = 128 ✓", tone: "teal", revealed: reached("div_5") },
-            { id: "d2", tag: "÷25 = ×4 ÷100", expr: "1,750 ÷ 25 → (1,750 × 4) ÷ 100 = 7,000 ÷ 100 = 70 ✓", note: "÷125 = ×8 ÷1,000", tone: "sky", revealed: reached("div_25") },
-            { id: "d3", tag: "FACTOR SPLIT", expr: "2,430 ÷ 18 (18 = 9 × 2) → 2,430 ÷ 9 = 270 → ÷2 = 135 ✓", note: "Split big divisors!", tone: "green", revealed: reached("div_split"), active: reached("div_split") },
-          ]}
-        />
-      )}
-
-      {/* Cancellation Scissors */}
-      {reached("canc_1") && !reached("pause_divc") && (
-        <MathTraceBoard
-          badge="CANCELLATION SCISSORS • SHRINK NUMBERS BEFORE MULTIPLYING"
-          prompt="(84 × 45) ÷ (63 × 15) = ?"
-          accent={C.gold}
-          greenGlow={reached("canc_2")}
-          rows={[
-            { id: "c1", tag: "STOP SIGN ✋", expr: "Do NOT compute 84 × 45 first!", note: "Huge numbers trap", tone: "coral", revealed: reached("canc_1") },
-            { id: "c2", tag: "CUT PAIRS ✂", expr: "(84 ÷ 63 = 4/3)  ×  (45 ÷ 15 = 3)  ⇒  (4/3) × 3 = 4 ✓", note: "Solved in 4 seconds!", tone: "green", revealed: reached("canc_2"), active: reached("canc_2") },
-          ]}
-        />
-      )}
+      {/* Visual Box-and-Arrow Division & Scissors Diagrams */}
+      {!reached("pause_divc") && <VedicDivisionCancelDiagram mode={divMode} />}
 
       {/* Pause & Try */}
       {reached("pause_divc") && (

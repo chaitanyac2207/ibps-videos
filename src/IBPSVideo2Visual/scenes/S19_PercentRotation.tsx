@@ -1,9 +1,10 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { PercentSwapRectDiagram } from "../diagrams";
+import { PercentLegoBlocksDiagram } from "../vedicDiagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
 
 export const S19_PercentRotation: React.FC<{ dur: number }> = () => {
   const f = useCurrentFrame();
@@ -30,18 +31,9 @@ export const S19_PercentRotation: React.FC<{ dur: number }> = () => {
         </div>
       )}
 
-      {/* 10% / 1% LEGO Brick Stacker */}
+      {/* Visual 10% / 1% LEGO Stack Diagram */}
       {reached("pr_lego1") && !reached("pause_pct") && (
-        <MathTraceBoard
-          badge="10% & 1% LEGO BRICK BUILDER • NO PEN NEEDED"
-          prompt="18% of 350 = ?"
-          accent={C.gold}
-          greenGlow={reached("pr_lego2")}
-          rows={[
-            { id: "l1", tag: "DOT SHIFT", expr: "10% = move decimal 1 left (35)  |  1% = move decimal 2 left (3.5)", tone: "sky", revealed: reached("pr_lego1") },
-            { id: "l2", tag: "LEGO BUILD", expr: "20% (70) − 2% (2 × 3.5 = 7) = 63 ✓", note: "Or 10%(35) + 8%(28) = 63!", tone: "green", revealed: reached("pr_lego2"), active: reached("pr_lego2") },
-          ]}
-        />
+        <PercentLegoBlocksDiagram solved={reached("pr_lego2")} />
       )}
 
       {/* Pause & Try */}

@@ -1,8 +1,9 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
+import { VedicAntyayorDiagram } from "../vedicDiagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
 
 export const S11_SpecialProducts: React.FC<{ dur: number }> = () => {
   const f = useCurrentFrame();
@@ -46,18 +47,9 @@ export const S11_SpecialProducts: React.FC<{ dur: number }> = () => {
         </div>
       )}
 
-      {/* Vedic Antyayor Dashakepi: Same Tens + Units Sum = 10 */}
+      {/* Visual Vedic Antyayor Dashakepi Diagram */}
       {reached("ant_rule") && !reached("pause_sp") && (
-        <MathTraceBoard
-          badge="VEDIC ANTYAYOR DASHAKEPI • TENS MATCH & UNITS ADD TO 10"
-          prompt="Formula: [T × (T + 1)]  |  [U₁ × U₂]"
-          accent={C.purple}
-          greenGlow={reached("ant_ex")}
-          rows={[
-            { id: "a1", tag: "CONDITION", expr: "43 × 47 → Tens = 4 (same!), Units = 3 + 7 = 10 ✓", note: "Instant pattern check", tone: "purple", revealed: reached("ant_rule") },
-            { id: "a2", tag: "ONE-LINE SOLVE", expr: "(4 × 5 = 20) | (3 × 7 = 21) = 2,021 ✓", note: "Also 62×68 = 4,216 ✓", tone: "green", revealed: reached("ant_ex"), active: reached("ant_ex") },
-          ]}
-        />
+        <VedicAntyayorDiagram revealedAns={reached("ant_ex")} />
       )}
 
       {/* Pause & Try */}

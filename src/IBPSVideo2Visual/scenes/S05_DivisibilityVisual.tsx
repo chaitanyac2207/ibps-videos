@@ -1,9 +1,10 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { AlternatingBridge11Diagram } from "../diagrams";
+import { VedicOsculator7Diagram } from "../vedicDiagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
 
 export const S05_DivisibilityVisual: React.FC<{ dur: number }> = () => {
   const f = useCurrentFrame();
@@ -47,7 +48,7 @@ export const S05_DivisibilityVisual: React.FC<{ dur: number }> = () => {
       {/* Machine 2: 100=99+1 Remainder Waterfall Bucket */}
       {reached("div_bucket_why") && !reached("div11_odd") && (
         <GlowCard active glowColor={C.teal}>
-          <div style={{ fontSize: 13.5, fontWeight: 900, color: C.teal, letterSpacing: 1 }}>MACHINE 2 • WHY DIGIT SUM WORKS FOR 3 & 9 (342 EXAMPLE)</div>
+          <div style={{ fontSize: 13.5, fontWeight: 900, color: C.teal, letterSpacing: 1 }}>MACHINE 2 • WHY DIGIT SUM WORKS FOR 3 &amp; 9 (342 EXAMPLE)</div>
           <div style={{ display: "flex", gap: 18, marginTop: 16 }}>
             <div style={{ flex: 1, background: C.skySoft, border: `2px solid ${C.sky}`, borderRadius: 16, padding: 18 }}>
               <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.ink }}>3 × 100 = 3 × (99 + 1)</div>
@@ -60,30 +61,19 @@ export const S05_DivisibilityVisual: React.FC<{ dur: number }> = () => {
             {reached("div_bucket_sum") && (
               <div style={{ flex: 1, background: C.emeraldSoft, border: `2.5px solid ${C.emerald}`, borderRadius: 16, padding: 18 }}>
                 <div style={{ fontFamily: MONO, fontSize: 24, fontWeight: 900, color: "#065F46" }}>Bucket: 3 + 4 + 2 = 9 ✓</div>
-                <div style={{ fontSize: 16, fontWeight: 800, color: C.ink, marginTop: 6 }}>Sum ÷ 9 (or ÷ 3) ⇒ Number divides! (6 needs 2 & 3)</div>
+                <div style={{ fontSize: 16, fontWeight: 800, color: C.ink, marginTop: 6 }}>Sum ÷ 9 (or ÷ 3) ⇒ Number divides! (6 needs 2 &amp; 3)</div>
               </div>
             )}
           </div>
         </GlowCard>
       )}
 
-      {/* Machine 3: Wave-11 + Composite/7 */}
+      {/* Machine 3: Wave-11 & Vedic Osculator ÷7 */}
       {reached("div11_odd") && !reached("div_comp7") && !reached("pause_div") && (
         <AlternatingBridge11Diagram digits={[9, 1, 5, 2]} stage={reached("div11_res") ? 3 : 1} />
       )}
 
-      {reached("div_comp7") && !reached("pause_div") && (
-        <MathTraceBoard
-          badge="ZERO-GAP BONUS • COMPOSITE & 7 OSCULATOR"
-          prompt="Divisibility by 7, 12, 15 & 18"
-          accent={C.purple}
-          greenGlow
-          rows={[
-            { id: "c1", tag: "COMPOSITE", expr: "÷12 ⇒ (3 & 4)  |  ÷15 ⇒ (3 & 5)  |  ÷18 ⇒ (2 & 9)", note: "Use co-prime factors!", tone: "sky", revealed: true },
-            { id: "c2", tag: "VEDIC ÷7 CHECK", expr: "Double last digit & subtract: 343 → 34 − (2×3) = 28 (÷7 ✓)", note: "Osculator -2 rule", tone: "green", revealed: true, active: true },
-          ]}
-        />
-      )}
+      {reached("div_comp7") && !reached("pause_div") && <VedicOsculator7Diagram />}
 
       {/* Pause & Try */}
       {reached("pause_div") && (

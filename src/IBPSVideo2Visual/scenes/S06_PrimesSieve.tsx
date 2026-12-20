@@ -1,8 +1,9 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
+import { PrimeTreeDiagram } from "../vedicDiagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
 
 const PRIMES = new Set([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]);
 
@@ -84,18 +85,9 @@ export const S06_PrimesSieve: React.FC<{ dur: number }> = () => {
         </div>
       )}
 
-      {/* Prime Atom Factor Tree */}
+      {/* Visual Branching Prime Atom Tree */}
       {reached("tree_1") && !reached("pause_pr") && (
-        <MathTraceBoard
-          badge="PRIME ATOM FACTOR TREE"
-          prompt="Break 360 Down to Prime Building Blocks"
-          accent={C.teal}
-          greenGlow={reached("tree_2")}
-          rows={[
-            { id: "tr1", tag: "SPLIT EASY", expr: "360 = 36 × 10", note: "Spot obvious zero/10 first", tone: "sky", revealed: reached("tree_1") },
-            { id: "tr2", tag: "PRIME ATOMS", expr: "(4 × 9) × (2 × 5) = 2³ × 3² × 5 ✓", note: "Unlocks HCF, LCM & Roots instantly", tone: "green", revealed: reached("tree_2"), active: reached("tree_2") },
-          ]}
-        />
+        <PrimeTreeDiagram step={reached("tree_2") ? 2 : 1} />
       )}
 
       {/* Pause & Try */}
