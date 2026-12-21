@@ -1057,50 +1057,105 @@ SCENES.extend([
     },
 
     # ------------------------------------------------------------------
-    # SCENE 19: PERCENT ROTATION DIAGRAM & 10%/1% BRICK STACKER
+    # SCENE 19: PERCENTAGES FROM ZERO (MEANING, DOT-SHIFT, LEGO, 90° SWAP & BASE)
     # ------------------------------------------------------------------
     {
         "id": "vv_19_percent_rotation",
-        "title": "Percentage Magic: 90° Rotation Swap & 10%/1% LEGO Stacker",
-        "category": "MODULE 4 • MENTAL PERCENTAGES",
+        "title": "Percentages From Zero: Meaning, Dot-Shift, LEGO & 90° Swap",
+        "category": "MODULE 4 • COMPLETE PERCENTAGES",
         "accent": GOLD,
-        "lead": 0.7,
-        "tail": 1.6,
+        "lead": 0.8,
+        "tail": 1.8,
         "lines": [
             L(
-                "Exam లో '8% of 50' లేదా '36% of 250' లాంటి awkward % వస్తే pen తీయొద్దు — ఈ 90-Degree Rotation Visual చూడండి!",
-                "Awkward percentages వస్తే pen వాడకుండా solve చేసే visual secret: percentage rotation rule, A percent of B equals B percent of A.",
-                "pr_intro", 1.3, "piano_note"
+                "ముందుగా అసలు \"Percent (%)\" అంటే ఏంటో Zero నుండి మెల్లగా చూద్దాం: \"Per\" అంటే ప్రతి, \"Cent\" అంటే 100! మొత్తం 100 భాగాలలో మనం తీసుకునే భాగాలే Percentage.",
+                "ఇప్పుడు percentages concept ని అసలు తొందరపడకుండా zero level నుంచి చాలా neatly గా నేర్చుకుందాం. ముందుగా percentage అంటే ఏమిటి? Per అంటే out of, Cent అంటే one hundred. అంటే ఏ వస్తువునైనా one hundred equal parts గా divide చేసినప్పుడు, అందులో మనం ఎన్ని parts తీసుకుంటామో అదే percentage.",
+                "pct_zero", 1.5, "piano_note"
             ),
             L(
-                "8% of 50 అంటే (8 × 50) / 100 — rectangle area లంబంగా తిప్పితే అది 50% of 8 గా మారిపోతుంది! 8 లో సగం = 4 ✓! ఒక్క second లో answer!",
-                "Eight percent of fifty rotates visually into fifty percent of eight, because multiplication order does not change area. Half of eight is four.",
-                "pr_swap1", 1.4, "chime"
+                "గణితంలో గుర్తుపెట్టుకోండి: \"%\" అంటే \"బై 100\" (÷ 100), ఇంకా \"of\" అంటే \"గుణకారం\" (×)! ఉదాహరణకు 20% of 300 = (20 ÷ 100) × 300 -> సున్నాలు కట్ చేస్తే 20 × 3 = 60 ✓!",
+                "ఒక్క small rule గుర్తుపెట్టుకోండి, ప్రతి problem easy అవుతుంది. Question లో ఈ percent symbol కనిపిస్తే, దాన్ని divided by one hundred అని రాయండి. ఇంకా మధ్యలో of అనే word కనిపిస్తే, దానికి multiply అని meaning. ఉదాహరణకు twenty percent of three hundred అంటే, twenty divided by one hundred times three hundred. కింద two zeros పైన two zeros cancel అయితే, మిగిలేది twenty times three equals sixty.",
+                "pct_formula", 1.6, "pop"
             ),
             L(
-                "ఇదే magic 36% of 250 పై వాడండి -> దాన్ని 250% of 36 గా తిప్పండి (2.5 × 36 = 36+36+18 = 90 ✓)! లేదా 64% of 25 = 25% of 64 = 16 ✓!",
-                "Apply same rotation to thirty-six percent of two fifty: swap it into two fifty percent of thirty-six, meaning two and a half times thirty-six equals ninety. Even sixty-four percent of twenty-five becomes twenty-five percent of sixty-four equals sixteen.",
-                "pr_swap2", 1.4, "pop"
+                "ఇప్పుడు ఏ నంబర్‌కైనా pen లేకుండానే 50%, 10%, 1% ఎలా చెప్పాలో మెల్లగా చూద్దాం: ఏ సంఖ్య అయినా తనంతట తాను 100%! 50% అంటే సగం -> 350 లో 50% = 175 ✓!",
+                "ఇప్పుడు ప్రతిసారి by one hundred రాసి cancel చేయకుండా, కేవలం కళ్ళతోనే percentages ఎలా చెప్పాలో మెల్లగా చూద్దాం. ఏ number అయినా పూర్తిగా తీసుకుంటే అది one hundred percent. దానిలో సరిగ్గా సగం చేస్తే fifty percent వస్తుంది. ఉదాహరణకు three fifty కి పూర్తి value three fifty, అందులో half చేస్తే fifty percent equals one seventy-five.",
+                "pct_dot_why", 1.5, "click"
             ),
             L(
-                "మరి swap అవ్వకపోతే? 10% / 5% / 1% LEGO Stacker! ఏ సంఖ్యకైనా 10% అంటే చివర ఒక చుక్క (÷10), 1% అంటే రెండు చుక్కలు (÷100)!",
-                "Swap అవ్వని numbers కోసం ten percent and one percent LEGO blocks method వాడండి. Any number లో ten percent అంటే move decimal one left, one percent అంటే move two left.",
-                "pr_lego1", 1.3, "click"
+                "ఇప్పుడు 10%: 10% అంటే 10/100 = 1/10! అందుకు చివర ఉన్న point ని కేవలం 1 అడుగు ఎడమకి జరపండి: 350.0 → 35.0! కాబట్టి 10% of 350 = 35 ✓!",
+                "ఇప్పుడు most important brick, ten percent. Ten percent అంటే ten divided by one hundred, అంటే one-tenth. ఏ number నైనా ten తో divide చేయాలంటే ఏమీ multiply చేయక్కర్లేదు, చివర్లో ఉండే decimal point ని ఒక step left కి జరిపితే చాలు! Three fifty point zero కాస్తా thirty-five point zero అవుతుంది. అంటే three fifty లో ten percent అనేది thirty-five.",
+                "pct_dot10", 1.6, "pop"
             ),
             L(
-                "18% of 350 ని blocks తో కడదాం: 10% = 35, 10% = 35 (మొత్తం 20% = 70), అందులోంచి 2% (2 × 3.5 = 7) తీసేస్తే 63 ✓! లేక 10% (35) + 8% (28) = 63 ✓!",
-                "Eighteen percent of three fifty build చేయండి. Twenty percent minus two percent: two times thirty-five seventy, minus seven equals sixty-three.",
-                "pr_lego2", 1.4, "chime"
+                "అలాగే 1% అంటే 1/100 -> point ని 2 అడుగులు ఎడమకి జరపండి: 350.0 → 3.50! ఇంకా 5% కావాలంటే 10% లో సగం (35 ÷ 2) = 17.5! ఈ నాలుగు ఇటుకలే చాలు!",
+                "ఇదే విధంగా one percent అంటే one divided by one hundred. కాబట్టి decimal point ని two steps left కి జరపండి. Three fifty కాస్తా three point five అవుతుంది. మరి five percent ఎలా? Ten percent విలువ thirty-five లో సగం చేస్తే seventeen point five. చూశారా, ఒక చిన్న rule గుర్తుంచుకుంటే చాలు — one step left అంటే ten percent, two steps left అంటే one percent!",
+                "pct_dot1", 1.6, "pop"
             ),
             L(
-                "12-second PAUSE & TRY! Rotation & Stacker తో solve చేయండి: 1) 12.5% of 480 + 62.5% of 320, ఇంకా 2) 18% of 650!",
-                "Pause and try! First, twelve point five percent of four eighty plus sixty-two point five percent of three twenty. Second, eighteen percent of six fifty.",
-                "pause_pct", 11.5, "rise"
+                "ఇప్పుడు LEGO Bricks తో మెల్లగా కూడిక చూద్దాం: 15% of 420! ఒకేసారి 15 తో గుణించకుండా, 15% ని రెండు సులువైన ఇటుకలుగా విడదీయండి: 10% + 5%!",
+                "ఇప్పుడు ఈ ten percent, five percent, one percent అనే LEGO bricks తో ఏ percentage అయినా మెల్లగా ఎలా కట్టాలో చూద్దాం. First example, fifteen percent of four twenty. ఒకేసారి fifteen తో multiply చేయొద్దు. Fifteen percent ని మనం two easy pieces గా విడదీయవచ్చు — ఒక వైపు ten percent, ఇంకో వైపు five percent.",
+                "pct_lego_add1", 1.5, "click"
             ),
             L(
-                "Answers! 1) 1/8(480)=60 + 5/8(320)=200 -> Total 260 ✓! 2) 20%(130) − 2%(13) = 117 ✓!",
-                "Check answers! One-eighth of four eighty is sixty, five-eighths of three twenty is two hundred, sum is two hundred sixty. Eighteen percent of six fifty equals twenty percent minus two percent, one thirty minus thirteen equals one seventeen.",
-                "ans_pct", 1.4, "chime"
+                "Step 1: 420 లో 1 point left జరిపితే 10% = 42. Step 2: 5% అంటే 42 లో సగం = 21. Step 3: రెండూ కలపండి -> 42 + 21 = 63 ✓!",
+                "ఇప్పుడు ఒక్కొక్క brick value రాయండి. Four twenty కి ఒక point left జరిపితే ten percent equals forty-two. మరి five percent అంటే ten percent లో సగం కదా, forty-two లో సగం twenty-one. ఇప్పుడు ఆ two bricks కలపండి — forty-two plus twenty-one equals sixty-three. Zero calculation tension తో answer వచ్చేసింది.",
+                "pct_lego_add2", 1.6, "chime"
+            ),
+            L(
+                "ఇప్పుడు రెండో రకం — \"18% of 350\"! 8 తో గుణించొద్దు — 18 అనేది 20 కి దగ్గరగా ఉంది కనుక: 18% = 20% − 2% గా కడదాం!",
+                "ఇప్పుడు second example చూద్దాం — eighteen percent of three fifty. ఇక్కడ eighteen percent అంటే ten percent plus eight percent చేయాలంటే eight తో multiply చేయాలి. దానికంటే చాలా easy దారి ఏంటంటే, eighteen అనేది twenty కి దగ్గరగా ఉంది కదా! కాబట్టి eighteen percent ని twenty percent minus two percent గా రాసుకుందాం.",
+                "pct_lego_sub1", 1.5, "pop"
+            ),
+            L(
+                "Step 1: 10% = 35 కాబట్టి, రెండు ఇటుకలు కలిపితే 20% = 35 + 35 = 70! Step 2: 1% = 3.5 కాబట్టి, రెండు 1% ఇటుకలు కలిపితే 2% = 3.5 + 3.5 = 7!",
+                "Step one: three fifty లో one step left జరిపితే ten percent equals thirty-five. మనకి twenty percent కావాలి కాబట్టి, two ten percent bricks కలపండి — thirty-five plus thirty-five equals seventy. Step two: two steps left జరిపితే one percent equals three point five. Two percent అంటే two one percent bricks — three point five plus three point five equals seven.",
+                "pct_lego_sub2", 1.5, "click"
+            ),
+            L(
+                "Step 3: ఇప్పుడు 20% (70) లోంచి 2% (7) తీసేయండి: 70 − 7 = 63 ✓! ఎలాంటి గుణకారం లేకుండానే 18% of 350 = 63 ✓ వచ్చింది!",
+                "Step three: ఇప్పుడు ఆ twenty percent value seventy లో నుంచి two percent value seven ని తీసేయండి. Seventy minus seven equals sixty-three! చూశారా, ఎలాంటి heavy multiplication లేకుండా కేవలం bricks ని add ఇంకా subtract చేయడంతోనే exact answer sixty-three వచ్చేసింది.",
+                "pct_lego_sub3", 1.6, "chime"
+            ),
+            L(
+                "ఇప్పుడు Percentage Swap Shortcut (A% of B = B% of A) ఎందుకు పనిచేస్తుందో చూడండి: 8% of 50 = (8 ÷ 100) × 50. కింద ఉన్న '÷ 100' ని 50 కిందకి జరపండి -> 8 × (50 ÷ 100) = 50% of 8!",
+                "ఇప్పుడు percentage లో ఇంకొక చాలా useful trick చూద్దాం — percentage swap rule. ముందుగా ఇది ఎందుకు పనిచేస్తుందో చూడండి, బట్టీ పట్టొద్దు. Question లో eight percent of fifty ఉందనుకోండి. Percent అంటే divided by one hundred కాబట్టి, ఇది eight divided by one hundred times fifty. Multiplication లో order మార్చినా answer మారదు కదా — కాబట్టి కింద ఉన్న divided by one hundred ని మెల్లగా fifty కిందకి జరపండి. అప్పుడు అది eight times fifty divided by one hundred, అంటే fifty percent of eight గా మారిపోతుంది!",
+                "pct_swap_why", 1.6, "piano_note"
+            ),
+            L(
+                "8 లో 50% అంటే సగం = 4 ✓! కనుక 8% of 50 ని ఎప్పుడు చూసినా, వెంటనే 50% of 8 గా తిప్పి 1 సెకనులో '4' అని చెప్పొచ్చు!",
+                "Fifty percent of eight అంటే eight లో సగం, answer direct గా four! అందుకే eight percent of fifty లాంటి awkward numbers వచ్చినప్పుడు numbers ని swap చేస్తే one second లో answer వస్తుంది.",
+                "pct_swap_ex1", 1.5, "chime"
+            ),
+            L(
+                "ఇప్పుడు 36% of 250 మెల్లగా చూద్దాం: Swap చేస్తే 250% of 36! మరి 100% కంటే ఎక్కువ అంటే ఏమిటి? 250% = 100% + 100% + 50%!",
+                "ఇదే swap idea ని ఇంకో real exam question పై మెల్లగా apply చేద్దాం — thirty-six percent of two fifty. Thirty-six కంటే two fifty చాలా friendly number. కాబట్టి swap చేయండి: thirty-six percent of two fifty becomes two fifty percent of thirty-six. ఇక్కడ చాలామంది confuse అయ్యే point — అసలు one hundred percent కంటే ఎక్కువ ఉంటే meaning ఏమిటి? One hundred percent అంటే ఒక పూర్తి number. కాబట్టి two fifty percent ని three pieces గా విడదీయండి: one hundred percent plus one hundred percent plus fifty percent.",
+                "pct_swap_250a", 1.5, "pop"
+            ),
+            L(
+                "కాబట్టి 36 + 36 + సగం 18 = 90 ✓! అలాగే 64% of 25 వస్తే -> Swap చేసి 25% of 64! 25% అంటే 1/4 కనుక 64 ÷ 4 = 16 ✓!",
+                "అంటే thirty-six ఒకసారి, ఇంకో thirty-six, plus దానిలో సగం eighteen. Thirty-six plus thirty-six seventy-two, plus eighteen equals ninety! అలాగే sixty-four percent of twenty-five వచ్చినప్పుడు swap చేస్తే twenty-five percent of sixty-four అవుతుంది. Twenty-five percent అంటే one-fourth కనుక sixty-four divided by four equals sixteen. ప్రతి step clear కదా!",
+                "pct_swap_250b", 1.6, "chime"
+            ),
+            L(
+                "ఇప్పుడు Data Interpretation లో వచ్చే చివరి ముఖ్య నియమం (% Change): ఎప్పుడూ పాత Base నే కింద పెట్టండి! ₹400 → ₹500 పెరిగితే: Jump (+100) ÷ Old Base (400) = 1/4 = 25% ↑ ✓!",
+                "ఇప్పుడు bank exam Data Interpretation లో తప్పకుండా వచ్చే చివరి important concept — percentage increase ఇంకా decrease. ఇక్కడ zero level లో చేసే పెద్ద తప్పు ఏంటంటే, కింద denominator లో ఏ number పెట్టాలో తెలియకపోవడం. ఒక్క golden rule గుర్తుపెట్టుకోండి: ఎప్పుడూ starting లేదా old value నే కింద base గా పెట్టాలి. ఉదాహరణకు ఒక price four hundred నుండి five hundred కి పెరిగిందనుకోండి. Change అనేది plus one hundred. దీన్ని old value four hundred తో divide చేయండి — one hundred divided by four hundred equals one-fourth, అంటే twenty-five percent increase.",
+                "pct_base_rule", 1.6, "piano_note"
+            ),
+            L(
+                "అందుకే 100 ని +25% పెంచి (125), మళ్ళీ −25% తగ్గిస్తే 100 రాదు! ఎందుకంటే రెండో −25% కొత్త Base 125 పై పడుతుంది (−31.25) -> 93.75 ✓!",
+                "ఈ base rule అర్థమైతే ఒక famous exam trap కూడా clear అయిపోతుంది. One hundred ని ముందు twenty-five percent పెంచితే one twenty-five అవుతుంది. తిరిగి twenty-five percent తగ్గిస్తే మళ్ళీ one hundred ఎందుకు రాదు? ఎందుకంటే ఇప్పుడు base మారి one twenty-five అయింది! One twenty-five లో one-fourth అంటే thirty-one point two five తగ్గుతుంది కాబట్టి, answer ninety-three point seven five వస్తుంది.",
+                "pct_base_chain", 1.6, "pop"
+            ),
+            L(
+                "14-second CALM PAUSE & TRY! Step-by-step try చేయండి: 1) 12.5% of 480 + 62.5% of 320, 2) 18% of 650, 3) 48% of 25!",
+                "ఇప్పుడు fourteen seconds calm pause and try. నేర్చుకున్న three methods తో మెల్లగా try చేయండి. Question one: twelve point five percent of four eighty plus sixty-two point five percent of three twenty. Question two: eighteen percent of six fifty. Question three: forty-eight percent of twenty-five.",
+                "pause_pct", 13.5, "rise"
+            ),
+            L(
+                "Step-by-Step Answers! 1) 60 + 200 = 260 ✓! 2) 20%(130) − 2%(13) = 117 ✓! 3) Swap → 25% of 48 = 12 ✓! ఇప్పుడు Percentages పూర్తిగా clear!",
+                "Step by step answers check చేసుకోండి. Question one: twelve point five percent అంటే one-eighth, four eighty లో eighth part sixty. Sixty-two point five percent అంటే five-eighths, three twenty లో five-eighths two hundred. Sixty plus two hundred equals two hundred sixty. Question two: six fifty లో ten percent sixty-five, అంటే twenty percent one thirty. One percent six point five, అంటే two percent thirteen. One thirty minus thirteen equals one seventeen. Question three: forty-eight percent of twenty-five ని swap చేస్తే twenty-five percent of forty-eight, అంటే forty-eight divided by four equals twelve! ఇప్పుడు percentages concept పూర్తిగా clear అయింది కదా!",
+                "ans_pct", 1.8, "chime"
             ),
         ],
     },

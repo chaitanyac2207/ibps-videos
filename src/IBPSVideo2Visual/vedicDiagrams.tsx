@@ -1280,3 +1280,504 @@ export const PercentLegoBlocksDiagram: React.FC<{ solved: boolean }> = ({ solved
     </div>
   );
 };
+
+/* --------------------------------------------------------------------------
+ * K. Zero-to-Top Visual Percentages Suite (S19_PercentRotation Unhurried)
+ * -------------------------------------------------------------------------- */
+export const PercentMeaningGridDiagram: React.FC<{ showFormula: boolean }> = ({ showFormula }) => {
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      {/* Left: 10x10 = 100 Squares Meaning Canvas */}
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.teal}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.teal, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            ZERO LEVEL • "PER CENT" MEANS OUT OF 100
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: C.ink }}>10 × 10 = 100 Squares</span>
+        </div>
+
+        <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+          {/* 10x10 Unit Grid on Left (x=22, y=14, step=23.5 -> 235px) */}
+          {Array.from({ length: 100 }).map((_, idx) => {
+            const r = Math.floor(idx / 10);
+            const c = idx % 10;
+            const x = 24 + c * 23.5;
+            const y = 14 + r * 23.5;
+            const fill =
+              idx === 0
+                ? C.gold
+                : idx < 10
+                ? C.teal
+                : idx < 25
+                ? C.skySoft
+                : "#F8FAFC";
+            const stroke =
+              idx === 0
+                ? C.gold
+                : idx < 10
+                ? C.teal
+                : idx < 25
+                ? C.sky
+                : C.border;
+            return <rect key={idx} x={x} y={y} width="20" height="20" rx="4" fill={fill} stroke={stroke} strokeWidth="1.6" />;
+          })}
+
+          {/* Clear Right Legend Callout Pills */}
+          <rect x="284" y="18" width="256" height="48" rx="12" fill={C.goldSoft} stroke={C.gold} strokeWidth="2.5" />
+          <text x="412" y="48" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">1 Square = 1/100 = 1%</text>
+
+          <rect x="284" y="78" width="256" height="48" rx="12" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+          <text x="412" y="108" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">10 Squares = 10% = 1/10</text>
+
+          <rect x="284" y="138" width="256" height="48" rx="12" fill={C.skySoft} stroke={C.sky} strokeWidth="2.5" />
+          <text x="412" y="168" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">25 Squares = 25% = 1/4</text>
+
+          <rect x="284" y="198" width="256" height="48" rx="12" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="2.5" />
+          <text x="412" y="228" textAnchor="middle" fill={C.emerald} fontSize="18" fontWeight="900">50 Squares = 50% = 1/2</text>
+        </svg>
+      </div>
+
+      {/* Right: Step-by-Step Zero-Level Rules */}
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: C.tealSoft, border: `2px solid ${C.teal}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.teal }}>WHAT DOES "PERCENT" MEAN?</div>
+          <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.ink, marginTop: 4 }}>"PER" = Out of  |  "CENT" = 100</div>
+          <div style={{ fontSize: 15.5, fontWeight: 800, color: C.sub, marginTop: 4 }}>Imagine splitting any amount into 100 equal pieces!</div>
+        </div>
+
+        <div
+          style={{
+            padding: "14px 18px",
+            borderRadius: 16,
+            background: showFormula ? C.emeraldSoft : "#F8FAFC",
+            border: `2px solid ${showFormula ? C.emerald : C.border}`,
+            opacity: showFormula ? 1 : 0.42,
+          }}
+        >
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>MATH TRANSLATION RULE</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>% means "÷ 100"   •   "of" means "×"</div>
+          {showFormula && (
+            <div style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: "#065F46", marginTop: 6 }}>
+              20% of 300 = (20/100) × 300 = 20 × 3 = 60 ✓
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const PercentDotShiftDiagram: React.FC<{ stage: 0 | 1 | 2 }> = ({ stage }) => {
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.purple}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.purple, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            VISUAL DOT-SHIFT BRICKS • ZERO MULTIPLICATION
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.ink }}>Base Number = 350.0</span>
+        </div>
+
+        <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+          <defs>
+            <marker id="dotArrowTeal" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" fill={C.teal} />
+            </marker>
+            <marker id="dotArrowCoral" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" fill={C.coral} />
+            </marker>
+          </defs>
+
+          {/* Digit Place Boxes: [3] [5] [0] . [0] */}
+          <rect x="82" y="84" width="76" height="72" rx="14" fill={stage >= 2 ? C.goldSoft : "#F8FAFC"} stroke={stage >= 2 ? C.coral : C.border} strokeWidth="2.5" />
+          <text x="120" y="132" textAnchor="middle" fill={C.ink} fontSize="38" fontWeight="900">3</text>
+
+          <rect x="176" y="84" width="76" height="72" rx="14" fill={stage >= 1 ? C.tealSoft : "#F8FAFC"} stroke={stage >= 1 ? C.teal : C.border} strokeWidth="2.5" />
+          <text x="214" y="132" textAnchor="middle" fill={C.ink} fontSize="38" fontWeight="900">5</text>
+
+          <rect x="270" y="84" width="76" height="72" rx="14" fill="#F8FAFC" stroke={C.border} strokeWidth="2.5" />
+          <text x="308" y="132" textAnchor="middle" fill={C.ink} fontSize="38" fontWeight="900">0</text>
+
+          {/* Original Decimal Dot at x=362 */}
+          <circle cx="362" cy="144" r="7" fill={C.ink} />
+
+          <rect x="378" y="84" width="76" height="72" rx="14" fill="#F8FAFC" stroke={C.border} strokeWidth="2.5" />
+          <text x="416" y="132" textAnchor="middle" fill={C.muted} fontSize="38" fontWeight="900">0</text>
+
+          {/* Top 10% Dot Jump Arrow (1 Step Left: 362 -> 261) */}
+          {stage >= 1 && (
+            <g>
+              <path d="M 362 82 Q 311 46 261 82" fill="none" stroke={C.teal} strokeWidth="4.5" markerEnd="url(#dotArrowTeal)" />
+              <rect x="115" y="10" width="370" height="36" rx="10" fill={C.teal} />
+              <text x="300" y="34" textAnchor="middle" fill="#FFFFFF" fontSize="15.5" fontWeight="900">10% (÷10): Move 1 Left → 35.0 ✓</text>
+              <circle cx="261" cy="144" r="8" fill={C.teal} />
+            </g>
+          )}
+
+          {/* Bottom 1% Dot Jump Arrow (2 Steps Left: 362 -> 167) */}
+          {stage >= 2 && (
+            <g>
+              <path d="M 362 162 Q 264 206 167 160" fill="none" stroke={C.coral} strokeWidth="4.5" markerEnd="url(#dotArrowCoral)" />
+              <rect x="85" y="214" width="390" height="36" rx="10" fill={C.coral} />
+              <text x="280" y="238" textAnchor="middle" fill="#FFFFFF" fontSize="15.5" fontWeight="900">1% (÷100): Move 2 Left → 3.50 ✓</text>
+              <circle cx="167" cy="144" r="8" fill={C.coral} />
+            </g>
+          )}
+        </svg>
+      </div>
+
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 11 }}>
+        <div style={{ padding: "12px 18px", borderRadius: 16, background: "#F8FAFC", border: `2px solid ${C.ink}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.muted }}>FULL &amp; HALF BRICKS (BASE 350)</div>
+          <div style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: C.ink, marginTop: 4 }}>100% = 350   |   50% (Half) = 175 ✓</div>
+        </div>
+        <div style={{ padding: "12px 18px", borderRadius: 16, background: stage >= 1 ? C.tealSoft : "#F8FAFC", border: `2px solid ${stage >= 1 ? C.teal : C.border}`, opacity: stage >= 1 ? 1 : 0.42 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.teal }}>10% BRICK (SHIFT DOT 1 STEP LEFT)</div>
+          <div style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: C.ink, marginTop: 4 }}>350.0 → 35.0   ⇒   10% = 35 ✓</div>
+        </div>
+        <div style={{ padding: "12px 18px", borderRadius: 16, background: stage >= 2 ? C.goldSoft : "#F8FAFC", border: `2px solid ${stage >= 2 ? C.gold : C.border}`, opacity: stage >= 2 ? 1 : 0.42 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.gold }}>1% &amp; 5% BRICKS (2 LEFT &amp; HALF OF 10%)</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>1% = 3.5   |   5% = 35 ÷ 2 = 17.5 ✓</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const PercentLegoBuildDiagram: React.FC<{
+  mode: "add" | "sub";
+  stage: 0 | 1 | 2;
+}> = ({ mode, stage }) => {
+  if (mode === "add") {
+    return (
+      <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+        <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.teal}`, borderRadius: 24, padding: "18px 24px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+            <span style={{ background: C.teal, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+              LEGO BRICKS (ADD) • 15% = 10% + 5%
+            </span>
+            <span style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.ink }}>
+              15% of 420 {stage >= 1 ? "= 63 ✓" : "= ?"}
+            </span>
+          </div>
+
+          <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+            <rect x="180" y="14" width="200" height="48" rx="12" fill={C.purpleSoft} stroke={C.purple} strokeWidth="2.5" />
+            <text x="280" y="45" textAnchor="middle" fill={C.purple} fontSize="24" fontWeight="900">15% of 420</text>
+
+            <line x1="230" y1="62" x2="145" y2="96" stroke={C.teal} strokeWidth="3.5" />
+            <line x1="330" y1="62" x2="415" y2="96" stroke={C.gold} strokeWidth="3.5" />
+
+            <rect x="36" y="96" width="218" height="60" rx="14" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+            <text x="145" y="134" textAnchor="middle" fill={C.ink} fontSize="22" fontWeight="900">
+              {stage >= 1 ? "10% = 42" : "Brick 1: 10%"}
+            </text>
+
+            <text x="280" y="136" textAnchor="middle" fill={C.ink} fontSize="28" fontWeight="900">+</text>
+
+            <rect x="306" y="96" width="218" height="60" rx="14" fill={C.goldSoft} stroke={C.gold} strokeWidth="2.5" />
+            <text x="415" y="134" textAnchor="middle" fill={C.ink} fontSize="22" fontWeight="900">
+              {stage >= 1 ? "5% = 21 (Half)" : "Brick 2: 5%"}
+            </text>
+
+            {stage >= 1 && (
+              <g>
+                <line x1="145" y1="156" x2="230" y2="188" stroke={C.emerald} strokeWidth="4" />
+                <line x1="415" y1="156" x2="330" y2="188" stroke={C.emerald} strokeWidth="4" />
+                <rect x="115" y="188" width="330" height="60" rx="15" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="3" />
+                <text x="280" y="227" textAnchor="middle" fill={C.emerald} fontSize="27" fontWeight="900">42 + 21 = 63 ✓</text>
+              </g>
+            )}
+          </svg>
+        </div>
+
+        <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: C.purpleSoft, border: `2px solid ${C.purple}` }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.purple }}>STEP 1 • SPLIT 15% INTO EASY BRICKS</div>
+            <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.ink, marginTop: 4 }}>15% = 10% + 5% (No ×15 table!)</div>
+          </div>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: stage >= 1 ? C.emeraldSoft : "#F8FAFC", border: `2px solid ${stage >= 1 ? C.emerald : C.border}`, opacity: stage >= 1 ? 1 : 0.42 }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>STEP 2 • CALCULATE EACH &amp; ADD</div>
+            <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>10% = 42  •  5% = 42 ÷ 2 = 21</div>
+            {stage >= 1 && <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: "#065F46", marginTop: 4 }}>Total: 42 + 21 = 63 ✓</div>}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // mode === "sub" (18% of 350 = 20% - 2%)
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.gold}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.gold, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            LEGO BRICKS (NEAR) • 18% = 20% − 2%
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.ink }}>
+            18% of 350 {stage >= 2 ? "= 63 ✓" : "= ?"}
+          </span>
+        </div>
+
+        <svg viewBox="0 0 560 266" width="100%" height={246} style={{ display: "block", fontFamily: MONO }}>
+          {/* Left Group: 20% = 10% + 10% */}
+          <rect x="20" y="18" width="248" height="122" rx="16" fill={C.skySoft} stroke={C.sky} strokeWidth="2.5" />
+          <text x="144" y="42" textAnchor="middle" fill={C.sky} fontSize="14" fontWeight="900">BUILD 20% (TWO 10% BRICKS)</text>
+          <rect x="32" y="54" width="104" height="44" rx="10" fill="#FFFFFF" stroke={C.teal} strokeWidth="2" />
+          <text x="84" y="82" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">{stage >= 1 ? "10%=35" : "10%"}</text>
+          <rect x="150" y="54" width="104" height="44" rx="10" fill="#FFFFFF" stroke={C.teal} strokeWidth="2" />
+          <text x="202" y="82" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">{stage >= 1 ? "+10%=35" : "+10%"}</text>
+          <text x="144" y="128" textAnchor="middle" fill={C.ink} fontSize="22" fontWeight="900">
+            {stage >= 1 ? "20% = 70" : "20% = ?"}
+          </text>
+
+          <text x="285" y="92" textAnchor="middle" fill={C.coral} fontSize="34" fontWeight="900">−</text>
+
+          {/* Right Group: 2% = 1% + 1% */}
+          <rect x="302" y="18" width="238" height="122" rx="16" fill={C.coralSoft} stroke={C.coral} strokeWidth="2.5" />
+          <text x="421" y="42" textAnchor="middle" fill={C.coral} fontSize="14" fontWeight="900">TRIM 2% (TWO 1% BRICKS)</text>
+          <rect x="314" y="54" width="100" height="44" rx="10" fill="#FFFFFF" stroke={C.coral} strokeWidth="2" />
+          <text x="364" y="82" textAnchor="middle" fill={C.ink} fontSize="17" fontWeight="900">{stage >= 1 ? "1%=3.5" : "1%"}</text>
+          <rect x="426" y="54" width="100" height="44" rx="10" fill="#FFFFFF" stroke={C.coral} strokeWidth="2" />
+          <text x="476" y="82" textAnchor="middle" fill={C.ink} fontSize="17" fontWeight="900">{stage >= 1 ? "1%=3.5" : "+1%"}</text>
+          <text x="421" y="128" textAnchor="middle" fill={C.coral} fontSize="22" fontWeight="900">
+            {stage >= 1 ? "2% = 7" : "2% = ?"}
+          </text>
+
+          {/* Merge Down to Result */}
+          {stage >= 2 && (
+            <g>
+              <line x1="144" y1="140" x2="225" y2="184" stroke={C.sky} strokeWidth="4" />
+              <line x1="421" y1="140" x2="335" y2="184" stroke={C.coral} strokeWidth="4" />
+              <rect x="110" y="184" width="340" height="64" rx="16" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="3" />
+              <text x="280" y="225" textAnchor="middle" fill={C.emerald} fontSize="28" fontWeight="900">70 − 7 = 63 ✓</text>
+            </g>
+          )}
+        </svg>
+      </div>
+
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 10 }}>
+        <div style={{ padding: "12px 16px", borderRadius: 15, background: C.goldSoft, border: `2px solid ${C.gold}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.gold }}>WHY 20% − 2% INSTEAD OF ×8?</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 3 }}>18% sits just 2% below 20%!</div>
+        </div>
+        <div style={{ padding: "12px 16px", borderRadius: 15, background: stage >= 1 ? C.skySoft : "#F8FAFC", border: `2px solid ${stage >= 1 ? C.sky : C.border}`, opacity: stage >= 1 ? 1 : 0.42 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.sky }}>STEP 1 &amp; 2 • FIND 20% AND 2%</div>
+          <div style={{ fontFamily: MONO, fontSize: 19, fontWeight: 900, color: C.ink, marginTop: 3 }}>20% = 35+35 = 70  |  2% = 3.5+3.5 = 7</div>
+        </div>
+        <div style={{ padding: "12px 16px", borderRadius: 15, background: stage >= 2 ? C.emeraldSoft : "#F8FAFC", border: `2px solid ${stage >= 2 ? C.emerald : C.border}`, opacity: stage >= 2 ? 1 : 0.42 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>STEP 3 • SUBTRACT TO FINISH</div>
+          <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: "#065F46", marginTop: 3 }}>70 − 7 = 63 ✓ (Zero multiplication!)</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const PercentSwapStepDiagram: React.FC<{
+  mode: "proof8" | "swap250";
+  stage: 0 | 1;
+}> = ({ mode, stage }) => {
+  if (mode === "proof8") {
+    return (
+      <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+        <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.teal}`, borderRadius: 24, padding: "18px 24px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+            <span style={{ background: C.teal, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+              WHY A% OF B = B% OF A • SLIDE THE ÷100!
+            </span>
+            <span style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.ink }}>
+              8% of 50 {stage >= 1 ? "= 4 ✓" : "= ?"}
+            </span>
+          </div>
+
+          <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+            <defs>
+              <marker id="swapSlideArrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+                <path d="M0,1 L9,5 L0,9 Z" fill={C.gold} />
+              </marker>
+            </defs>
+
+            {/* Row 1: (8 / 100) * 50 */}
+            <rect x="26" y="16" width="176" height="54" rx="12" fill={C.coralSoft} stroke={C.coral} strokeWidth="2.5" />
+            <text x="114" y="51" textAnchor="middle" fill={C.ink} fontSize="22" fontWeight="900">(8 ÷ 100)</text>
+
+            <text x="224" y="52" textAnchor="middle" fill={C.ink} fontSize="28" fontWeight="900">×</text>
+
+            <rect x="248" y="16" width="110" height="54" rx="12" fill="#F8FAFC" stroke={C.ink} strokeWidth="2.5" />
+            <text x="303" y="51" textAnchor="middle" fill={C.ink} fontSize="24" fontWeight="900">50</text>
+
+            <rect x="380" y="16" width="156" height="54" rx="12" fill={C.goldSoft} stroke={C.gold} strokeWidth="2" />
+            <text x="458" y="49" textAnchor="middle" fill={C.gold} fontSize="15" fontWeight="900">SLIDE ÷100 →</text>
+
+            {/* Down Arrow */}
+            <path d="M 114 74 Q 210 100 280 98" fill="none" stroke={C.gold} strokeWidth="4" markerEnd="url(#swapSlideArrow)" />
+
+            {/* Row 2: 8 * (50 / 100) = 50% of 8 */}
+            <rect x="26" y="106" width="102" height="54" rx="12" fill="#F8FAFC" stroke={C.ink} strokeWidth="2.5" />
+            <text x="77" y="142" textAnchor="middle" fill={C.ink} fontSize="24" fontWeight="900">8</text>
+
+            <text x="148" y="142" textAnchor="middle" fill={C.ink} fontSize="28" fontWeight="900">×</text>
+
+            <rect x="170" y="106" width="186" height="54" rx="12" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+            <text x="263" y="141" textAnchor="middle" fill={C.teal} fontSize="22" fontWeight="900">(50 ÷ 100)</text>
+
+            <rect x="376" y="106" width="164" height="54" rx="12" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="2.5" />
+            <text x="458" y="141" textAnchor="middle" fill={C.emerald} fontSize="21" fontWeight="900">= 50% of 8</text>
+
+            {/* Row 3 Answer */}
+            {stage >= 1 && (
+              <g>
+                <rect x="64" y="186" width="432" height="62" rx="16" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="3" />
+                <text x="280" y="226" textAnchor="middle" fill={C.emerald} fontSize="26" fontWeight="900">50% of 8 = Half of 8 = 4 ✓</text>
+              </g>
+            )}
+          </svg>
+        </div>
+
+        <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: C.goldSoft, border: `2px solid ${C.gold}` }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.gold }}>WHY YOU CAN SWAP ANYTIME</div>
+            <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>(8 × 50) ÷ 100  ===  (50 × 8) ÷ 100</div>
+            <div style={{ fontSize: 15.5, fontWeight: 800, color: C.sub, marginTop: 4 }}>Dividing by 100 can sit under EITHER number!</div>
+          </div>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: stage >= 1 ? C.emeraldSoft : "#F8FAFC", border: `2px solid ${stage >= 1 ? C.emerald : C.border}`, opacity: stage >= 1 ? 1 : 0.42 }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>1-SECOND SWAP RESULT</div>
+            <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: "#065F46", marginTop: 4 }}>8% of 50 → 50% of 8 = 4 ✓</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // mode === "swap250": 36% of 250 = 250% of 36 + 64% of 25 = 25% of 64
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.purple}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.purple, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            BIG SWAP • WHAT DOES 250% MEAN?
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.ink }}>
+            36% of 250 {stage >= 1 ? "= 90 ✓" : "⇄ 250% of 36"}
+          </span>
+        </div>
+
+        <svg viewBox="0 0 560 266" width="100%" height={246} style={{ display: "block", fontFamily: MONO }}>
+          <rect x="28" y="14" width="504" height="48" rx="13" fill={C.purpleSoft} stroke={C.purple} strokeWidth="2.5" />
+          <text x="280" y="45" textAnchor="middle" fill={C.purple} fontSize="22" fontWeight="900">36% of 250  ⇄  250% of 36</text>
+
+          {/* 3 Friendly Pieces of 250%: 100% + 100% + 50% */}
+          <rect x="20" y="84" width="164" height="76" rx="14" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+          <text x="102" y="114" textAnchor="middle" fill={C.teal} fontSize="16" fontWeight="900">100% (Full)</text>
+          <text x="102" y="146" textAnchor="middle" fill={C.ink} fontSize="26" fontWeight="900">{stage >= 1 ? "36" : "× 1"}</text>
+
+          <rect x="198" y="84" width="164" height="76" rx="14" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+          <text x="280" y="114" textAnchor="middle" fill={C.teal} fontSize="16" fontWeight="900">+ 100% (Full)</text>
+          <text x="280" y="146" textAnchor="middle" fill={C.ink} fontSize="26" fontWeight="900">{stage >= 1 ? "+ 36" : "+ × 1"}</text>
+
+          <rect x="376" y="84" width="164" height="76" rx="14" fill={C.goldSoft} stroke={C.gold} strokeWidth="2.5" />
+          <text x="458" y="114" textAnchor="middle" fill={C.gold} fontSize="16" fontWeight="900">+ 50% (Half)</text>
+          <text x="458" y="146" textAnchor="middle" fill={C.ink} fontSize="26" fontWeight="900">{stage >= 1 ? "+ 18" : "+ Half"}</text>
+
+          {stage >= 1 && (
+            <g>
+              <rect x="16" y="186" width="218" height="62" rx="14" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="3" />
+              <text x="125" y="226" textAnchor="middle" fill={C.emerald} fontSize="20" fontWeight="900">36+36+18 = 90 ✓</text>
+
+              <rect x="248" y="186" width="296" height="62" rx="14" fill={C.skySoft} stroke={C.sky} strokeWidth="2.5" />
+              <text x="396" y="226" textAnchor="middle" fill={C.ink} fontSize="18.5" fontWeight="900">64% of 25 = 64÷4 = 16 ✓</text>
+            </g>
+          )}
+        </svg>
+      </div>
+
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: C.purpleSoft, border: `2px solid ${C.purple}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.purple }}>WHAT IS &gt;100% (250%)?</div>
+          <div style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: C.ink, marginTop: 4 }}>100% = Full Copy (1×)</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.purple, marginTop: 4 }}>250% = 100% + 100% + 50%</div>
+        </div>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: stage >= 1 ? C.emeraldSoft : "#F8FAFC", border: `2px solid ${stage >= 1 ? C.emerald : C.border}`, opacity: stage >= 1 ? 1 : 0.42 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>TWO EXAM FAVOURITES SOLVED</div>
+          <div style={{ fontFamily: MONO, fontSize: 19, fontWeight: 900, color: C.ink, marginTop: 4 }}>36% of 250 = 36+36+18 = 90 ✓</div>
+          <div style={{ fontFamily: MONO, fontSize: 19, fontWeight: 900, color: "#065F46", marginTop: 4 }}>64% of 25 = 25%(1/4) of 64 = 16 ✓</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const PercentChangeBaseDiagram: React.FC<{ stage: 0 | 1 }> = ({ stage }) => {
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.emerald}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.emerald, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            % CHANGE &amp; DI • ALWAYS DIVIDE BY OLD BASE!
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.ink }}>₹400 → ₹500 (+25% ✓)</span>
+        </div>
+
+        <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+          <defs>
+            <marker id="baseJumpEm" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" fill={C.emerald} />
+            </marker>
+          </defs>
+
+          {/* Top % Increase Flow: 400 -> 500 */}
+          <rect x="26" y="34" width="150" height="66" rx="14" fill={C.tealSoft} stroke={C.teal} strokeWidth="3" />
+          <text x="101" y="59" textAnchor="middle" fill={C.teal} fontSize="13" fontWeight="900">OLD BASE</text>
+          <text x="101" y="88" textAnchor="middle" fill={C.ink} fontSize="25" fontWeight="900">₹400</text>
+
+          <path d="M 176 58 Q 280 4 380 56" fill="none" stroke={C.emerald} strokeWidth="4" markerEnd="url(#baseJumpEm)" />
+          <rect x="210" y="6" width="140" height="32" rx="9" fill={C.emerald} />
+          <text x="280" y="28" textAnchor="middle" fill="#FFFFFF" fontSize="16" fontWeight="900">Jump = +100</text>
+
+          <rect x="384" y="34" width="150" height="66" rx="14" fill="#F8FAFC" stroke={C.border} strokeWidth="2.5" />
+          <text x="459" y="59" textAnchor="middle" fill={C.muted} fontSize="13" fontWeight="900">NEW VALUE</text>
+          <text x="459" y="88" textAnchor="middle" fill={C.ink} fontSize="25" fontWeight="900">₹500</text>
+
+          <rect x="36" y="114" width="488" height="46" rx="12" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="2.5" />
+          <text x="280" y="144" textAnchor="middle" fill={C.emerald} fontSize="20" fontWeight="900">100 ÷ 400 (OLD) = 1/4 = 25% ↑ ✓</text>
+
+          {/* Bottom Chained Base-Shift Example (+25% then -25%) */}
+          {stage >= 1 && (
+            <g>
+              <rect x="18" y="192" width="84" height="54" rx="12" fill="#F8FAFC" stroke={C.ink} strokeWidth="2.5" />
+              <text x="60" y="227" textAnchor="middle" fill={C.ink} fontSize="22" fontWeight="900">100</text>
+
+              <line x1="102" y1="219" x2="184" y2="219" stroke={C.emerald} strokeWidth="4" />
+              <text x="143" y="206" textAnchor="middle" fill={C.emerald} fontSize="14" fontWeight="900">+25%</text>
+              <text x="143" y="242" textAnchor="middle" fill={C.muted} fontSize="13" fontWeight="900">(+25)</text>
+
+              <rect x="186" y="192" width="96" height="54" rx="12" fill={C.goldSoft} stroke={C.gold} strokeWidth="2.5" />
+              <text x="234" y="227" textAnchor="middle" fill={C.ink} fontSize="22" fontWeight="900">125</text>
+
+              <line x1="282" y1="219" x2="404" y2="219" stroke={C.coral} strokeWidth="4" />
+              <text x="343" y="206" textAnchor="middle" fill={C.coral} fontSize="14" fontWeight="900">−25% of 125</text>
+              <text x="343" y="242" textAnchor="middle" fill={C.coral} fontSize="13" fontWeight="900">(−31.25)</text>
+
+              <rect x="406" y="192" width="134" height="54" rx="12" fill={C.coralSoft} stroke={C.coral} strokeWidth="3" />
+              <text x="473" y="227" textAnchor="middle" fill={C.coral} fontSize="21" fontWeight="900">93.75 ✓</text>
+            </g>
+          )}
+        </svg>
+      </div>
+
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: C.tealSoft, border: `2px solid ${C.teal}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.teal }}>WHICH NUMBER GOES ON BOTTOM?</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>Always Starting / OLD Base!</div>
+          <div style={{ fontSize: 15, fontWeight: 800, color: C.sub, marginTop: 4 }}>% Change = (Jump ÷ OLD Value) × 100</div>
+        </div>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: stage >= 1 ? C.coralSoft : "#F8FAFC", border: `2px solid ${stage >= 1 ? C.coral : C.border}`, opacity: stage >= 1 ? 1 : 0.42 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.coral }}>WHY +25% THEN −25% ≠ 0%?</div>
+          <div style={{ fontFamily: MONO, fontSize: 19, fontWeight: 900, color: C.ink, marginTop: 4 }}>Step 2 Base shifted 100 → 125!</div>
+          {stage >= 1 && <div style={{ fontFamily: MONO, fontSize: 19, fontWeight: 900, color: "#9F1239", marginTop: 4 }}>Net change = −6.25% ✓</div>}
+        </div>
+      </div>
+    </div>
+  );
+};
