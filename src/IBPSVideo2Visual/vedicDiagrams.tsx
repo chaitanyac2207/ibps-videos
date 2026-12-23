@@ -1781,3 +1781,868 @@ export const PercentChangeBaseDiagram: React.FC<{ stage: 0 | 1 }> = ({ stage }) 
     </div>
   );
 };
+
+/* --------------------------------------------------------------------------
+ * L. Zero-to-Top Visual Fractions Suite (S18_FractionPercentSlicer Unhurried)
+ * -------------------------------------------------------------------------- */
+export const FractionMeaningVisualDiagram: React.FC<{ showPctLink: boolean }> = ({ showPctLink }) => {
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.teal}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.teal, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            ZERO LEVEL • WHAT IS A FRACTION? (3 / 4)
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: C.ink }}>3 Picked / 4 Equal Cuts</span>
+        </div>
+
+        <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+          {/* Big Fraction Badge on Left */}
+          <rect x="24" y="20" width="136" height="142" rx="18" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+          <text x="92" y="72" textAnchor="middle" fill={C.teal} fontSize="42" fontWeight="900">3</text>
+          <line x1="48" y1="90" x2="136" y2="90" stroke={C.ink} strokeWidth="4.5" strokeLinecap="round" />
+          <text x="92" y="138" textAnchor="middle" fill={C.purple} fontSize="42" fontWeight="900">4</text>
+
+          {/* Right Explanatory Bar: 4 Equal Cuts, 3 Shaded */}
+          <rect x="192" y="26" width="344" height="28" rx="8" fill="#F8FAFC" stroke={C.border} strokeWidth="1.5" />
+          <text x="364" y="45" textAnchor="middle" fill={C.teal} fontSize="13.5" fontWeight="900">TOP (Numerator) = 3 Shaded Pieces Picked</text>
+
+          {[0, 1, 2, 3].map((idx) => {
+            const x = 192 + idx * 86;
+            const picked = idx < 3;
+            return (
+              <g key={idx}>
+                <rect
+                  x={x}
+                  y={64}
+                  width={82}
+                  height={64}
+                  rx="10"
+                  fill={picked ? C.teal : "#F1F5F9"}
+                  stroke={picked ? C.teal : C.ink}
+                  strokeWidth="2.5"
+                />
+                <text x={x + 41} y="103" textAnchor="middle" fill={picked ? "#FFFFFF" : C.muted} fontSize="19" fontWeight="900">
+                  {showPctLink ? "25%" : "1/4"}
+                </text>
+              </g>
+            );
+          })}
+
+          <rect x="192" y="138" width="344" height="28" rx="8" fill={C.purpleSoft} stroke={C.purple} strokeWidth="1.5" />
+          <text x="364" y="157" textAnchor="middle" fill={C.purple} fontSize="13.5" fontWeight="900">BOTTOM (Denominator) = 4 Total Equal Cuts</text>
+
+          {/* Twin Link to 100% */}
+          <rect
+            x="24"
+            y="186"
+            width="512"
+            height="60"
+            rx="15"
+            fill={showPctLink ? C.emeraldSoft : "#F8FAFC"}
+            stroke={showPctLink ? C.emerald : C.border}
+            strokeWidth={showPctLink ? "3" : "2"}
+          />
+          <text x="280" y="223" textAnchor="middle" fill={showPctLink ? C.emerald : C.muted} fontSize="20" fontWeight="900">
+            {showPctLink ? "1 Full Bar = 100%  ⇒  3 × 25% = 75% ✓" : "4/4 = 1 FULL BAR   |   Bottom Can NEVER Be 0!"}
+          </text>
+        </svg>
+      </div>
+
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: C.purpleSoft, border: `2px solid ${C.purple}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.purple }}>STEP 1 • READ BOTTOM FIRST, THEN TOP</div>
+          <div style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: C.ink, marginTop: 4 }}>Bottom = Total Equal Slices</div>
+          <div style={{ fontSize: 15.5, fontWeight: 800, color: C.sub, marginTop: 4 }}>Cut 1 whole bar into 4 equal slices; pick 3 slices = 3/4!</div>
+        </div>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: showPctLink ? C.emeraldSoft : "#F8FAFC", border: `2px solid ${showPctLink ? C.emerald : C.border}`, opacity: showPctLink ? 1 : 0.42 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>STEP 2 • WHY FRACTIONS TURN INTO %</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>1/D = 100% ÷ D  •  N/D = N × (1/D)</div>
+          {showPctLink && <div style={{ fontSize: 15.5, fontWeight: 800, color: "#065F46", marginTop: 4 }}>No mugging up — cut 100% into D pieces cleanly!</div>}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const FractionHalvingVisualDiagram: React.FC<{ stage: 0 | 1 | 2 }> = ({ stage }) => {
+  const bars = [
+    { label: "1/2", sub: "Cut in 2", pct: "50%", count: 2, col: C.teal, soft: C.tealSoft, show: true },
+    { label: "1/4", sub: "Cut ½ again", pct: "25%", count: 4, col: C.sky, soft: C.skySoft, show: true },
+    { label: "1/8", sub: "Cut ¼ again", pct: "12.5%", count: 8, col: C.gold, soft: C.goldSoft, show: stage >= 1 },
+    { label: "1/16", sub: "Cut ⅛ again", pct: "6.25%", count: 16, col: C.purple, soft: C.purpleSoft, show: stage >= 1 },
+  ];
+
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.teal}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.teal, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            FAMILY 1 • HALVING SLICER (100% ÷ 2 ÷ 2 ÷ 2)
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: C.ink }}>Cut Half Each Time!</span>
+        </div>
+
+        <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+          {bars.map((b, r) => {
+            const y = 12 + r * 62;
+            const totalW = 316;
+            const stepW = totalW / b.count;
+            return (
+              <g key={b.label} opacity={b.show ? 1 : 0.25}>
+                <rect x="16" y={y} width="96" height="48" rx="11" fill={b.soft} stroke={b.col} strokeWidth="2.5" />
+                <text x="64" y={y + 23} textAnchor="middle" fill={b.col} fontSize="18" fontWeight="900">{b.label}</text>
+                <text x="64" y={y + 40} textAnchor="middle" fill={C.ink} fontSize="13.5" fontWeight="900">{b.pct}</text>
+
+                <rect x="128" y={y} width={totalW} height="48" rx="10" fill="#F8FAFC" stroke={C.ink} strokeWidth="2" />
+                {Array.from({ length: b.count }).map((_, i) => (
+                  <g key={i}>
+                    <rect
+                      x={128 + i * stepW}
+                      y={y}
+                      width={stepW}
+                      height="48"
+                      fill={i === 0 ? b.col : "transparent"}
+                      stroke={C.ink}
+                      strokeWidth="1.5"
+                    />
+                    {i === 0 && b.count <= 8 && (
+                      <text x={128 + stepW / 2} y={y + 30} textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="900">
+                        {b.pct}
+                      </text>
+                    )}
+                  </g>
+                ))}
+                <text x="500" y={y + 29} textAnchor="middle" fill={b.col} fontSize="12.5" fontWeight="900">{b.sub}</text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 11 }}>
+        <div style={{ padding: "12px 18px", borderRadius: 16, background: C.tealSoft, border: `2px solid ${C.teal}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.teal }}>HALVES &amp; QUARTERS</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>1/2 = 50%  •  1/4 = 25%  •  3/4 = 75%</div>
+        </div>
+        <div style={{ padding: "12px 18px", borderRadius: 16, background: stage >= 1 ? C.goldSoft : "#F8FAFC", border: `2px solid ${stage >= 1 ? C.gold : C.border}`, opacity: stage >= 1 ? 1 : 0.4 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.gold }}>EIGHTHS &amp; SIXTEENTHS</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>1/8 = 12.5%   •   1/16 = 6.25%</div>
+        </div>
+        <div style={{ padding: "12px 18px", borderRadius: 16, background: stage >= 2 ? C.emeraldSoft : "#F8FAFC", border: `2px solid ${stage >= 2 ? C.emerald : C.border}`, opacity: stage >= 2 ? 1 : 0.4 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>COUNT 12.5% SLICES FOR EXAM GOLD</div>
+          <div style={{ fontFamily: MONO, fontSize: 19.5, fontWeight: 900, color: "#065F46", marginTop: 4 }}>3/8 = 37.5%  •  5/8 = 62.5%  •  7/8 = 87.5% ✓</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const FractionThirdsMirrorDiagram: React.FC<{ stage: 0 | 1 | 2 }> = ({ stage }) => {
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.purple}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.purple, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            FAMILY 2 • THIRDS TREE &amp; 9 ⇄ 11 MIRROR
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink }}>100 ÷ 3 = 33⅓%</span>
+        </div>
+
+        <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+          {/* Row 1: 1/3 & 2/3 */}
+          <rect x="20" y="14" width="248" height="62" rx="14" fill={C.purpleSoft} stroke={C.purple} strokeWidth="2.5" />
+          <text x="144" y="39" textAnchor="middle" fill={C.purple} fontSize="13.5" fontWeight="900">1 PIECE OF 3 = 33.33%</text>
+          <text x="144" y="65" textAnchor="middle" fill={C.ink} fontSize="20" fontWeight="900">1/3 = 33.33%</text>
+
+          <rect x="292" y="14" width="248" height="62" rx="14" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+          <text x="416" y="39" textAnchor="middle" fill={C.teal} fontSize="13.5" fontWeight="900">2 PIECES OF 3</text>
+          <text x="416" y="65" textAnchor="middle" fill={C.ink} fontSize="20" fontWeight="900">2/3 = 66.67% ✓</text>
+
+          {/* Row 2: Halving 1/3 -> 1/6 -> 1/12 */}
+          <g opacity={stage >= 1 ? 1 : 0.28}>
+            <rect x="20" y="96" width="162" height="62" rx="14" fill={C.skySoft} stroke={C.sky} strokeWidth="2.5" />
+            <text x="101" y="121" textAnchor="middle" fill={C.sky} fontSize="13" fontWeight="900">HALF OF 1/3</text>
+            <text x="101" y="147" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">1/6 = 16.67%</text>
+
+            <rect x="199" y="96" width="162" height="62" rx="14" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="2.5" />
+            <text x="280" y="121" textAnchor="middle" fill={C.emerald} fontSize="13" fontWeight="900">100% − 16.67%</text>
+            <text x="280" y="147" textAnchor="middle" fill="#065F46" fontSize="18" fontWeight="900">5/6 = 83.33%</text>
+
+            <rect x="378" y="96" width="162" height="62" rx="14" fill={C.goldSoft} stroke={C.gold} strokeWidth="2.5" />
+            <text x="459" y="121" textAnchor="middle" fill={C.gold} fontSize="13" fontWeight="900">HALF OF 1/6</text>
+            <text x="459" y="147" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">1/12 = 8.33%</text>
+          </g>
+
+          {/* Row 3: 9 <-> 11 Swap Mirror */}
+          <g opacity={stage >= 2 ? 1 : 0.28}>
+            <rect x="20" y="180" width="224" height="68" rx="15" fill={C.coralSoft} stroke={C.coral} strokeWidth="2.5" />
+            <text x="132" y="206" textAnchor="middle" fill={C.coral} fontSize="13.5" fontWeight="900">DIVIDE BY 9 → 11s</text>
+            <text x="132" y="234" textAnchor="middle" fill={C.ink} fontSize="20" fontWeight="900">1/9 = 11.11%</text>
+
+            <text x="280" y="224" textAnchor="middle" fill={C.purple} fontSize="30" fontWeight="900">⇄</text>
+
+            <rect x="316" y="180" width="224" height="68" rx="15" fill={C.purpleSoft} stroke={C.purple} strokeWidth="2.5" />
+            <text x="428" y="206" textAnchor="middle" fill={C.purple} fontSize="13.5" fontWeight="900">DIVIDE BY 11 → 09s</text>
+            <text x="428" y="234" textAnchor="middle" fill={C.ink} fontSize="20" fontWeight="900">1/11 = 9.09%</text>
+          </g>
+        </svg>
+      </div>
+
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 11 }}>
+        <div style={{ padding: "12px 18px", borderRadius: 16, background: C.purpleSoft, border: `2px solid ${C.purple}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.purple }}>STEP 1 • CUT 100% BY 3</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>1/3 = 33.33%  •  2/3 = 66.67%</div>
+        </div>
+        <div style={{ padding: "12px 18px", borderRadius: 16, background: stage >= 1 ? C.skySoft : "#F8FAFC", border: `2px solid ${stage >= 1 ? C.sky : C.border}`, opacity: stage >= 1 ? 1 : 0.4 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.sky }}>STEP 2 • HALF CHAIN (1/6 &amp; 1/12)</div>
+          <div style={{ fontFamily: MONO, fontSize: 19.5, fontWeight: 900, color: C.ink, marginTop: 4 }}>1/6 = 16.67%  |  5/6 = 83.33%  |  1/12 = 8.33%</div>
+        </div>
+        <div style={{ padding: "12px 18px", borderRadius: 16, background: stage >= 2 ? C.emeraldSoft : "#F8FAFC", border: `2px solid ${stage >= 2 ? C.emerald : C.border}`, opacity: stage >= 2 ? 1 : 0.4 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>STEP 3 • MULTIPLES OF 9 &amp; 11 MIRROR</div>
+          <div style={{ fontFamily: MONO, fontSize: 19.5, fontWeight: 900, color: "#065F46", marginTop: 4 }}>2/9 = 22.22%   |   2/11 = 18.18% ✓</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const FractionFifthsSeventhsDiagram: React.FC<{
+  mode: "fifths" | "primes" | "sevenths";
+  stage: 0 | 1;
+}> = ({ mode, stage }) => {
+  if (mode === "fifths") {
+    return (
+      <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+        <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.sky}`, borderRadius: 24, padding: "18px 24px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+            <span style={{ background: C.sky, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+              FAMILY 3A • FIFTHS (20% EACH) &amp; OVER-100% SLICE
+            </span>
+            <span style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink }}>100 ÷ 5 = 20%</span>
+          </div>
+
+          <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+            {[1, 2, 3, 4].map((n, idx) => {
+              const x = 20 + idx * 132;
+              return (
+                <g key={n}>
+                  <rect x={x} y="16" width="122" height="62" rx="13" fill={C.skySoft} stroke={C.sky} strokeWidth="2.5" />
+                  <text x={x + 61} y="42" textAnchor="middle" fill={C.sky} fontSize="15" fontWeight="900">{n}/5</text>
+                  <text x={x + 61} y="67" textAnchor="middle" fill={C.ink} fontSize="20" fontWeight="900">{n * 20}%</text>
+                </g>
+              );
+            })}
+
+            <rect x="20" y="96" width="166" height="58" rx="13" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+            <text x="103" y="132" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">1/10 = 10%</text>
+
+            <rect x="197" y="96" width="166" height="58" rx="13" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+            <text x="280" y="132" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">1/15 = 6.67%</text>
+
+            <rect x="374" y="96" width="166" height="58" rx="13" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+            <text x="457" y="132" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">1/20 = 5%</text>
+
+            {/* Over-100% Visual: 5/4 = 1 Whole + 1/4 */}
+            <g opacity={stage >= 1 ? 1 : 0.3}>
+              <rect x="20" y="176" width="520" height="70" rx="16" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="3" />
+              <text x="280" y="203" textAnchor="middle" fill={C.emerald} fontSize="13.5" fontWeight="900">IMPROPER / OVER-100% FRACTION MEANING</text>
+              <text x="280" y="232" textAnchor="middle" fill="#065F46" fontSize="20" fontWeight="900">5/4 = 4/4 (100%) + 1/4 (25%) = 125% ✓</text>
+            </g>
+          </svg>
+        </div>
+
+        <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: C.skySoft, border: `2px solid ${C.sky}` }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.sky }}>FRIENDLY 5s, 10s &amp; 20s</div>
+            <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>1/5 = 20%  •  1/10 = 10%  •  1/20 = 5%</div>
+          </div>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: stage >= 1 ? C.emeraldSoft : "#F8FAFC", border: `2px solid ${stage >= 1 ? C.emerald : C.border}`, opacity: stage >= 1 ? 1 : 0.4 }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>WHEN TOP &gt; BOTTOM (IMPROPER)</div>
+            <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: "#065F46", marginTop: 4 }}>5/4 means 1 Whole Bar + 1/4 Extra = 125% ✓</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === "primes") {
+    return (
+      <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+        <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.gold}`, borderRadius: 24, padding: "18px 24px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+            <span style={{ background: C.gold, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+              FAMILY 3B • DERIVING 1/13 TO 1/19 (ZERO CRAMMING)
+            </span>
+            <span style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink }}>Cut Earlier Halves!</span>
+          </div>
+
+          <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+            <rect x="20" y="16" width="250" height="72" rx="14" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+            <text x="145" y="44" textAnchor="middle" fill={C.teal} fontSize="13.5" fontWeight="900">HALF OF 1/7 (14.28%)</text>
+            <text x="145" y="72" textAnchor="middle" fill={C.ink} fontSize="20" fontWeight="900">1/14 = 7.14% ✓</text>
+
+            <rect x="290" y="16" width="250" height="72" rx="14" fill={C.purpleSoft} stroke={C.purple} strokeWidth="2.5" />
+            <text x="415" y="44" textAnchor="middle" fill={C.purple} fontSize="13.5" fontWeight="900">HALF OF 1/9 (11.11%)</text>
+            <text x="415" y="72" textAnchor="middle" fill={C.ink} fontSize="20" fontWeight="900">1/18 = 5.55% ✓</text>
+
+            <g opacity={stage >= 1 ? 1 : 0.35}>
+              <rect x="20" y="110" width="166" height="70" rx="14" fill={C.goldSoft} stroke={C.gold} strokeWidth="2.5" />
+              <text x="103" y="138" textAnchor="middle" fill={C.gold} fontSize="13" fontWeight="900">100 ÷ 13 ≈ 7.7</text>
+              <text x="103" y="166" textAnchor="middle" fill={C.ink} fontSize="19" fontWeight="900">1/13 = 7.69%</text>
+
+              <rect x="197" y="110" width="166" height="70" rx="14" fill={C.skySoft} stroke={C.sky} strokeWidth="2.5" />
+              <text x="280" y="138" textAnchor="middle" fill={C.sky} fontSize="13" fontWeight="900">100 ÷ 17 ≈ 5.9</text>
+              <text x="280" y="166" textAnchor="middle" fill={C.ink} fontSize="19" fontWeight="900">1/17 = 5.88%</text>
+
+              <rect x="374" y="110" width="166" height="70" rx="14" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="2.5" />
+              <text x="457" y="138" textAnchor="middle" fill={C.emerald} fontSize="13" fontWeight="900">100 ÷ 19 ≈ 5.3</text>
+              <text x="457" y="166" textAnchor="middle" fill={C.ink} fontSize="19" fontWeight="900">1/19 = 5.26%</text>
+            </g>
+
+            <rect x="20" y="198" width="520" height="48" rx="13" fill="#F8FAFC" stroke={C.ink} strokeWidth="2" />
+            <text x="280" y="229" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">Step Down Pattern: 5.88% → 5.55% → 5.26% ✓</text>
+          </svg>
+        </div>
+
+        <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: C.tealSoft, border: `2px solid ${C.teal}` }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.teal }}>DON'T MEMORIZE EVEN DENOMINATORS!</div>
+            <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>1/14 = Half of 1/7  •  1/18 = Half of 1/9</div>
+          </div>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: stage >= 1 ? C.goldSoft : "#F8FAFC", border: `2px solid ${stage >= 1 ? C.gold : C.border}`, opacity: stage >= 1 ? 1 : 0.4 }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.gold }}>ONLY 3 PRIMES LEFT TO REMEMBER</div>
+            <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>1/13 = 7.69%  •  1/17 = 5.88%  •  1/19 = 5.26%</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // sevenths
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.teal}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.teal, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            FAMILY 4 • MAGIC SEVENTHS (TABLE OF 14!)
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink }}>1/7 = 14.2857%</span>
+        </div>
+
+        <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+          {[
+            { f: "1/7", base: "14 × 1 = 14", pct: "14.29%", y: 16, col: C.teal, soft: C.tealSoft, show: true },
+            { f: "2/7", base: "14 × 2 = 28", pct: "28.57%", y: 88, col: C.teal, soft: C.tealSoft, show: true },
+            { f: "3/7", base: "14 × 3 = 42", pct: "42.86%", y: 160, col: C.teal, soft: C.tealSoft, show: true },
+            { f: "4/7", base: "56 + 1.14 →", pct: "57.14%", y: 16, col: C.emerald, soft: C.emeraldSoft, show: stage >= 1 },
+            { f: "5/7", base: "70 + 1.43 →", pct: "71.43%", y: 88, col: C.emerald, soft: C.emeraldSoft, show: stage >= 1 },
+            { f: "6/7", base: "84 + 1.71 →", pct: "85.71%", y: 160, col: C.emerald, soft: C.emeraldSoft, show: stage >= 1 },
+          ].map((item, idx) => {
+            const x = idx < 3 ? 20 : 292;
+            return (
+              <g key={item.f} opacity={item.show ? 1 : 0.25}>
+                <rect x={x} y={item.y} width="248" height="58" rx="13" fill={item.soft} stroke={item.col} strokeWidth="2.5" />
+                <text x={x + 42} y={item.y + 37} textAnchor="middle" fill={item.col} fontSize="20" fontWeight="900">{item.f}</text>
+                <text x={x + 126} y={item.y + 35} textAnchor="middle" fill={C.muted} fontSize="13.5" fontWeight="800">{item.base}</text>
+                <text x={x + 206} y={item.y + 37} textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">{item.pct}</text>
+              </g>
+            );
+          })}
+
+          <rect x="20" y="228" width="520" height="32" rx="9" fill="#F8FAFC" stroke={C.border} strokeWidth="1.5" />
+          <text x="280" y="249" textAnchor="middle" fill={C.ink} fontSize="12.5" fontWeight="900">
+            Notice: Just multiply 14 × top digit (+1 extra for 4/7, 5/7, 6/7)!
+          </text>
+        </svg>
+      </div>
+
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: C.tealSoft, border: `2px solid ${C.teal}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.teal }}>14-TABLE RULE FOR 1/7 TO 3/7</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>14.29%  •  28.57%  •  42.86%</div>
+        </div>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: stage >= 1 ? C.emeraldSoft : "#F8FAFC", border: `2px solid ${stage >= 1 ? C.emerald : C.border}`, opacity: stage >= 1 ? 1 : 0.4 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>WHY +1 EXTRA ON 4/7, 5/7, 6/7?</div>
+          <div style={{ fontFamily: MONO, fontSize: 19.5, fontWeight: 900, color: "#065F46", marginTop: 4 }}>4×0.285 = +1.14 ⇒ 56+1 = 57.14% ✓</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const FractionOfNumberAndCompareDiagram: React.FC<{
+  mode: "of_38" | "of_512" | "cmp_same_base" | "cmp_short";
+  solved: boolean;
+}> = ({ mode, solved }) => {
+  if (mode === "of_38" || mode === "of_512") {
+    const isEight = mode === "of_38";
+    const total = isEight ? 640 : 960;
+    const denom = isEight ? 8 : 12;
+    const num = isEight ? 3 : 5;
+    const perBox = 80;
+    const ans = num * perBox;
+
+    return (
+      <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+        <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.teal}`, borderRadius: 24, padding: "18px 24px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+            <span style={{ background: C.teal, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+              FRACTION OF A NUMBER • BOX SPLITTER PICTURE
+            </span>
+            <span style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: C.ink }}>
+              {num}/{denom} of {total} {solved ? `= ${ans} ✓` : "= ?"}
+            </span>
+          </div>
+
+          <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+            <rect x="20" y="14" width="520" height="46" rx="12" fill={C.purpleSoft} stroke={C.purple} strokeWidth="2.5" />
+            <text x="280" y="44" textAnchor="middle" fill={C.ink} fontSize="19" fontWeight="900">
+              Total Cake = {total}  ⇒  Cut into {denom} Equal Boxes!
+            </text>
+
+            {/* Equal Value Boxes */}
+            {Array.from({ length: denom }).map((_, i) => {
+              const stepW = 520 / denom;
+              const x = 20 + i * stepW;
+              const picked = i < num;
+              return (
+                <g key={i}>
+                  <rect
+                    x={x + 1.5}
+                    y="78"
+                    width={stepW - 3}
+                    height="78"
+                    rx="9"
+                    fill={picked ? C.emerald : "#F8FAFC"}
+                    stroke={picked ? C.emerald : C.ink}
+                    strokeWidth="2"
+                  />
+                  <text x={x + stepW / 2} y="124" textAnchor="middle" fill={picked ? "#FFFFFF" : C.ink} fontSize={isEight ? "19" : "15"} fontWeight="900">
+                    {perBox}
+                  </text>
+                </g>
+              );
+            })}
+
+            <rect x="20" y="178" width="520" height="66" rx="15" fill={solved ? C.emeraldSoft : C.goldSoft} stroke={solved ? C.emerald : C.gold} strokeWidth="3" />
+            <text x="280" y="219" textAnchor="middle" fill={solved ? C.emerald : C.ink} fontSize="20" fontWeight="900">
+              {solved
+                ? `Pick ${num} Green Boxes: ${num} × ${perBox} = ${ans} ✓`
+                : `Step 1: Divide by Bottom → ${total} ÷ ${denom} = ${perBox} per box`}
+            </text>
+          </svg>
+        </div>
+
+        <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: C.purpleSoft, border: `2px solid ${C.purple}` }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.purple }}>GOLDEN RULE • DIVIDE BY BOTTOM FIRST!</div>
+            <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>
+              1 Box = {total} ÷ {denom} = {perBox}
+            </div>
+          </div>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: solved ? C.emeraldSoft : "#F8FAFC", border: `2px solid ${solved ? C.emerald : C.border}`, opacity: solved ? 1 : 0.42 }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>THEN MULTIPLY BY TOP ({num} BOXES)</div>
+            <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: "#065F46", marginTop: 4 }}>
+              {perBox} × {num} = {ans} ✓
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === "cmp_same_base") {
+    return (
+      <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+        <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.emerald}`, borderRadius: 24, padding: "18px 24px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+            <span style={{ background: C.emerald, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+              WHY CROSS-MULTIPLY WORKS • COMMON 63-SLICE CAKE
+            </span>
+            <span style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: C.ink }}>5/9 vs 4/7</span>
+          </div>
+
+          <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+            <defs>
+              <marker id="cmpGoldUp" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+                <path d="M0,1 L9,5 L0,9 Z" fill={C.gold} />
+              </marker>
+              <marker id="cmpEmUp" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+                <path d="M0,1 L9,5 L0,9 Z" fill={C.emerald} />
+              </marker>
+            </defs>
+
+            <rect x="44" y="16" width="210" height="58" rx="14" fill={C.goldSoft} stroke={C.gold} strokeWidth="2.5" />
+            <text x="149" y="42" textAnchor="middle" fill={C.gold} fontSize="13.5" fontWeight="900">5/9 = 35 / 63</text>
+            <text x="149" y="66" textAnchor="middle" fill={C.ink} fontSize="22" fontWeight="900">5 × 7 = 35</text>
+
+            <rect x="306" y="16" width="210" height="58" rx="14" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="3" />
+            <text x="411" y="42" textAnchor="middle" fill={C.emerald} fontSize="13.5" fontWeight="900">4/7 = 36 / 63</text>
+            <text x="411" y="66" textAnchor="middle" fill={C.emerald} fontSize="22" fontWeight="900">4 × 9 = 36 ✓</text>
+
+            <line x1="382" y1="186" x2="178" y2="82" stroke={C.gold} strokeWidth="4.5" markerEnd="url(#cmpGoldUp)" />
+            <line x1="178" y1="186" x2="382" y2="82" stroke={C.emerald} strokeWidth="5" markerEnd="url(#cmpEmUp)" />
+
+            <rect x="86" y="186" width="126" height="62" rx="14" fill="#F8FAFC" stroke={C.ink} strokeWidth="2.5" />
+            <text x="149" y="226" textAnchor="middle" fill={C.ink} fontSize="26" fontWeight="900">5 / 9</text>
+
+            <rect x="348" y="186" width="126" height="62" rx="14" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="3" />
+            <text x="411" y="226" textAnchor="middle" fill={C.emerald} fontSize="26" fontWeight="900">4 / 7 ✓</text>
+          </svg>
+        </div>
+
+        <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: C.goldSoft, border: `2px solid ${C.gold}` }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.gold }}>SAME-SLICE REASON (BOTH OUT OF 63)</div>
+            <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>5/9 = 35/63   |   4/7 = 36/63</div>
+          </div>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: solved ? C.emeraldSoft : "#F8FAFC", border: `2px solid ${solved ? C.emerald : C.border}` }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>BOTTOM → UP ARROW WINNER</div>
+            <div style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: "#065F46", marginTop: 4 }}>36 &gt; 35  ⇒  4/7 IS BIGGER ✓</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // cmp_short
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.purple}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.purple, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            1-SLICE MISSING SHORTCUT • 7/8 VS 5/6
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: C.ink }}>Smaller Missing = Bigger!</span>
+        </div>
+
+        <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+          <rect x="20" y="20" width="520" height="66" rx="14" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="3" />
+          <text x="120" y="61" textAnchor="middle" fill={C.ink} fontSize="22" fontWeight="900">7/8 Cake</text>
+          <text x="365" y="60" textAnchor="middle" fill={C.emerald} fontSize="17.5" fontWeight="900">Only 1/8 (12.5%) Missing ✓</text>
+
+          <rect x="20" y="106" width="520" height="66" rx="14" fill={C.coralSoft} stroke={C.coral} strokeWidth="2.5" />
+          <text x="120" y="147" textAnchor="middle" fill={C.ink} fontSize="22" fontWeight="900">5/6 Cake</text>
+          <text x="365" y="146" textAnchor="middle" fill={C.coral} fontSize="17.5" fontWeight="900">1/6 (16.67%) Missing!</text>
+
+          <rect x="20" y="190" width="520" height="58" rx="14" fill={C.purpleSoft} stroke={C.purple} strokeWidth="2.5" />
+          <text x="280" y="227" textAnchor="middle" fill={C.purple} fontSize="21" fontWeight="900">12.5% Missing &lt; 16.67% ⇒ 7/8 &gt; 5/6 ✓</text>
+        </svg>
+      </div>
+
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: C.purpleSoft, border: `2px solid ${C.purple}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.purple }}>ONE-SLICE-SHORT TRICK</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>Gap from 1 Full Cake: 1/8 vs 1/6</div>
+        </div>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: C.emeraldSoft, border: `2px solid ${C.emerald}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>BIGGER BOTTOM = TINY MISSING BITE</div>
+          <div style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: "#065F46", marginTop: 4 }}>Less eaten ⇒ More left ⇒ 7/8 Wins ✓</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* --------------------------------------------------------------------------
+ * M. Zero-to-Top Visual Cube Roots Suite (S17_VedicCubeRoot Unhurried)
+ * -------------------------------------------------------------------------- */
+export const CubeRootMeaningAndCurtainDiagram: React.FC<{ stage: 0 | 1 }> = ({ stage }) => {
+  if (stage === 0) {
+    return (
+      <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+        <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.purple}`, borderRadius: 24, padding: "18px 24px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+            <span style={{ background: C.purple, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+              ZERO LEVEL • WHAT IS A CUBE ROOT? (∛)
+            </span>
+            <span style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: C.ink }}>3 × 3 × 3 = 27</span>
+          </div>
+
+          <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+            <rect x="20" y="16" width="520" height="62" rx="14" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+            <text x="280" y="42" textAnchor="middle" fill={C.teal} fontSize="13" fontWeight="900">FORWARD • BUILD A CUBE (MULTIPLY 3 TIMES)</text>
+            <text x="280" y="67" textAnchor="middle" fill={C.ink} fontSize="20" fontWeight="900">3 × 3 × 3 = 3³ = 27   |   2³ = 8</text>
+
+            <rect x="20" y="96" width="520" height="64" rx="14" fill={C.purpleSoft} stroke={C.purple} strokeWidth="2.5" />
+            <text x="280" y="122" textAnchor="middle" fill={C.purple} fontSize="13" fontWeight="900">REVERSE • FIND CUBE ROOT (WHAT TIMES ITSELF 3× = 27?)</text>
+            <text x="280" y="148" textAnchor="middle" fill={C.ink} fontSize="20" fontWeight="900">( ? ) × ( ? ) × ( ? ) = 27   ⇒   ∛27 = ?</text>
+
+            <rect x="20" y="182" width="520" height="64" rx="15" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="3" />
+            <text x="280" y="222" textAnchor="middle" fill="#065F46" fontSize="21" fontWeight="900">∛27 = 3 ✓   |   ∛8 = 2 ✓   |   ∛64 = 4 ✓</text>
+          </svg>
+        </div>
+
+        <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: C.tealSoft, border: `2px solid ${C.teal}` }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.teal }}>SQUARE ROOT (√) VS CUBE ROOT (∛)</div>
+            <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>√9 = 3 (2 copies)  |  ∛27 = 3 (3 copies)</div>
+          </div>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: C.emeraldSoft, border: `2px solid ${C.emerald}` }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>MEANING OF TINY "3" ON ROOF</div>
+            <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: "#065F46", marginTop: 4 }}>Cube Root asks: Which edge made this volume? ✓</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.teal}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.teal, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            WHY COVER LAST 3 DIGITS? (POWER OF 10³)
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: C.ink }}>10³ = 1,000 (3 Zeros)</span>
+        </div>
+
+        <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+          <rect x="20" y="16" width="520" height="64" rx="14" fill={C.skySoft} stroke={C.sky} strokeWidth="2.5" />
+          <text x="280" y="42" textAnchor="middle" fill={C.sky} fontSize="13.5" fontWeight="900">SQUARE ROOT RULE • 10² = 100 (2 ZEROS)</text>
+          <text x="280" y="67" textAnchor="middle" fill={C.ink} fontSize="19.5" fontWeight="900">√ Cover Last 2 Digits  (e.g. 20² = 400)</text>
+
+          <rect x="20" y="98" width="520" height="66" rx="14" fill={C.purpleSoft} stroke={C.purple} strokeWidth="2.5" />
+          <text x="280" y="125" textAnchor="middle" fill={C.purple} fontSize="13.5" fontWeight="900">CUBE ROOT RULE • 10³ = 1,000 (3 ZEROS!)</text>
+          <text x="280" y="151" textAnchor="middle" fill={C.ink} fontSize="19.5" fontWeight="900">∛ Cover Last 3 Digits  (e.g. 20³ = 8,000)</text>
+
+          <rect x="20" y="182" width="520" height="64" rx="15" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="3" />
+          <text x="280" y="221" textAnchor="middle" fill="#065F46" fontSize="18.5" fontWeight="900">Left Group = Tens Digit  |  Last Digit = Units ✓</text>
+        </svg>
+      </div>
+
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: C.purpleSoft, border: `2px solid ${C.purple}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.purple }}>ZERO GUESSING ON CURTAIN WIDTH</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>2-power cuts 2 digits • 3-power cuts 3!</div>
+        </div>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: C.emeraldSoft, border: `2px solid ${C.emerald}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>THOUSANDS STAY CLEAN ON LEFT</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: "#065F46", marginTop: 4 }}>20³ = 8,000 → Left 8 tells us 20s ✓</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const CubeRootUnitProofAndRulerDiagram: React.FC<{
+  mode: "proof" | "ruler";
+  stage: 0 | 1;
+}> = ({ mode, stage }) => {
+  if (mode === "proof") {
+    return (
+      <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+        <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.gold}`, borderRadius: 24, padding: "18px 24px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+            <span style={{ background: C.gold, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+              WHY ONLY 2 ⇄ 8 &amp; 3 ⇄ 7 SWAP (1³ TO 10³ PROOF)
+            </span>
+            <span style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink }}>100% Unique Match!</span>
+          </div>
+
+          <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+            <rect x="20" y="14" width="248" height="78" rx="14" fill={C.purpleSoft} stroke={C.purple} strokeWidth="2.5" />
+            <text x="144" y="41" textAnchor="middle" fill={C.purple} fontSize="14" fontWeight="900">SWAP PAIR 1 • 2 ⇄ 8</text>
+            <text x="144" y="65" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">2³ = 8   |   8³ = 51[2]</text>
+            <text x="144" y="84" textAnchor="middle" fill={C.purple} fontSize="12.5" fontWeight="900">Ends in 8 ↔ Ends in 2!</text>
+
+            <rect x="292" y="14" width="248" height="78" rx="14" fill={C.goldSoft} stroke={C.gold} strokeWidth="2.5" />
+            <text x="416" y="41" textAnchor="middle" fill={C.gold} fontSize="14" fontWeight="900">SWAP PAIR 2 • 3 ⇄ 7</text>
+            <text x="416" y="65" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">3³ = 2[7] | 7³ = 34[3]</text>
+            <text x="416" y="84" textAnchor="middle" fill={C.gold} fontSize="12.5" fontWeight="900">Ends in 7 ↔ Ends in 3!</text>
+
+            <g opacity={stage >= 1 ? 1 : 0.3}>
+              <rect x="20" y="108" width="520" height="72" rx="14" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+              <text x="280" y="135" textAnchor="middle" fill={C.teal} fontSize="13" fontWeight="900">ALL OTHER 6 DIGITS STAY IDENTICAL (COPY THE SAME DIGIT!)</text>
+              <text x="280" y="164" textAnchor="middle" fill={C.ink} fontSize="15.5" fontWeight="900">1→1 • 4→4 • 5→5 • 6→6 • 9→9 • 0→0 (Always Same!)</text>
+            </g>
+
+            <rect x="20" y="196" width="520" height="52" rx="14" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="2.5" />
+            <text x="280" y="228" textAnchor="middle" fill="#065F46" fontSize="15.5" fontWeight="900">
+              ZERO Ambiguity! Cube Roots Are Easier Than √ Roots ✓
+            </text>
+          </svg>
+        </div>
+
+        <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: C.purpleSoft, border: `2px solid ${C.purple}` }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.purple }}>ONLY 2 PAIRS SWAP IN CUBES</div>
+            <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.ink, marginTop: 4 }}>2 ⇄ 8   and   3 ⇄ 7 (Notice 2+8=10, 3+7=10!)</div>
+          </div>
+          <div style={{ padding: "14px 18px", borderRadius: 16, background: stage >= 1 ? C.emeraldSoft : "#F8FAFC", border: `2px solid ${stage >= 1 ? C.emerald : C.border}`, opacity: stage >= 1 ? 1 : 0.42 }}>
+            <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>WHY NO MIDPOINT COMPARISON NEEDED</div>
+            <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: "#065F46", marginTop: 4 }}>Every end digit maps to 1 exact number ✓</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // anchor ruler 1^3..10^3
+  const anchors = [
+    ["1³", "1"], ["2³", "8"], ["3³", "27"], ["4³", "64"], ["5³", "125"],
+    ["6³", "216"], ["7³", "343"], ["8³", "512"], ["9³", "729"], ["10³", "1,000"],
+  ];
+
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.teal}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.teal, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            LEFT BRACKET ANCHOR RULER • 1³ TO 10³
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink }}>Pick SMALLER Cube!</span>
+        </div>
+
+        <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+          {anchors.map(([pw, val], idx) => {
+            const row = Math.floor(idx / 5);
+            const col = idx % 5;
+            const x = 18 + col * 106;
+            const y = 16 + row * 78;
+            return (
+              <g key={pw}>
+                <rect x={x} y={y} width="96" height="64" rx="12" fill={row === 0 ? C.tealSoft : C.skySoft} stroke={row === 0 ? C.teal : C.sky} strokeWidth="2.5" />
+                <text x={x + 48} y={y + 24} textAnchor="middle" fill={row === 0 ? C.teal : C.sky} fontSize="14" fontWeight="900">{pw}</text>
+                <text x={x + 48} y={y + 50} textAnchor="middle" fill={C.ink} fontSize="20" fontWeight="900">{val}</text>
+              </g>
+            );
+          })}
+
+          <rect x="18" y="182" width="524" height="66" rx="15" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="3" />
+          <text x="280" y="210" textAnchor="middle" fill={C.emerald} fontSize="13.5" fontWeight="900">GOLDEN TENS-DIGIT RULE FOR LEFT GROUP</text>
+          <text x="280" y="236" textAnchor="middle" fill="#065F46" fontSize="16.5" fontWeight="900">
+            Left = 50 (27 &lt; 50 &lt; 64) ⇒ Pick Smaller 3 ✓
+          </text>
+        </svg>
+      </div>
+
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: C.tealSoft, border: `2px solid ${C.teal}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.teal }}>ONLY 1³ TO 10³ HANDLES ALL CUBES TO 1,000,000!</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>Find two cubes surrounding the left part!</div>
+        </div>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: C.emeraldSoft, border: `2px solid ${C.emerald}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>NEVER ROUND UP THE LEFT BRACKET</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: "#065F46", marginTop: 4 }}>Even 63 (under 64) still takes smaller 3 ✓</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const CubeRootStepSplitterDiagram: React.FC<{
+  example: "6859" | "5832" | "50653" | "175616";
+  solved: boolean;
+}> = ({ example, solved }) => {
+  const cfg = {
+    "6859": { full: "6,859", left: "6", right: "85[9]", bracket: "1³(1) .. 2³(8) → 1", tens: "1", unitIn: "9", swap: "9 → 9 SAME!", unitOut: "9", ans: "19" },
+    "5832": { full: "5,832", left: "5", right: "83[2]", bracket: "1³(1) .. 2³(8) → 1", tens: "1", unitIn: "2", swap: "2 ⇄ 8 SWAP!", unitOut: "8", ans: "18" },
+    "50653": { full: "50,653", left: "50", right: "65[3]", bracket: "3³(27)..4³(64) → 3", tens: "3", unitIn: "3", swap: "3 ⇄ 7 SWAP!", unitOut: "7", ans: "37" },
+    "175616": { full: "175,616", left: "175", right: "61[6]", bracket: "5³(125)..6³(216)→5", tens: "5", unitIn: "6", swap: "6 → 6 SAME!", unitOut: "6", ans: "56" },
+  }[example];
+
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.purple}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.purple, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            3-DIGIT CURTAIN SPLITTER • {cfg.full}
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.ink }}>∛{cfg.full} {solved ? `= ${cfg.ans} ✓` : "= ?"}</span>
+        </div>
+
+        <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+          <rect x="86" y="14" width="144" height="64" rx="15" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+          <text x="158" y="56" textAnchor="middle" fill={C.ink} fontSize="32" fontWeight="900">{cfg.left}</text>
+
+          <line x1="268" y1="10" x2="268" y2="168" stroke={C.purple} strokeWidth="3.5" strokeDasharray="8 6" />
+
+          <rect x="306" y="14" width="166" height="64" rx="15" fill={C.goldSoft} stroke={C.gold} strokeWidth="2.5" />
+          <text x="389" y="56" textAnchor="middle" fill={C.ink} fontSize="32" fontWeight="900">{cfg.right}</text>
+
+          <line x1="158" y1="78" x2="158" y2="168" stroke={C.teal} strokeWidth="4.5" />
+          <rect x="44" y="100" width="228" height="36" rx="10" fill={C.teal} />
+          <text x="158" y="124" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900">{cfg.bracket}</text>
+
+          {solved && (
+            <g>
+              <line x1="389" y1="78" x2="389" y2="168" stroke={C.purple} strokeWidth="4.5" />
+              <rect x="298" y="100" width="182" height="36" rx="10" fill={C.purple} />
+              <text x="389" y="124" textAnchor="middle" fill="#FFFFFF" fontSize="14.5" fontWeight="900">{cfg.swap}</text>
+            </g>
+          )}
+
+          <line x1="65" y1="174" x2="495" y2="174" stroke={C.ink} strokeWidth="3" />
+          <rect x="110" y="188" width="96" height="58" rx="14" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="2.5" />
+          <text x="158" y="228" textAnchor="middle" fill={C.emerald} fontSize="32" fontWeight="900">{cfg.tens}</text>
+
+          {solved && (
+            <g>
+              <rect x="341" y="188" width="96" height="58" rx="14" fill={C.emeraldSoft} stroke={C.emerald} strokeWidth="2.5" />
+              <text x="389" y="228" textAnchor="middle" fill={C.emerald} fontSize="32" fontWeight="900">{cfg.unitOut}</text>
+            </g>
+          )}
+        </svg>
+      </div>
+
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: C.tealSoft, border: `2px solid ${C.teal}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.teal }}>STEP 1 • LEFT GROUP TENS DIGIT</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>
+            Cover 3 digits → {cfg.left} selects {cfg.tens}
+          </div>
+        </div>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: solved ? C.emeraldSoft : "#F8FAFC", border: `2px solid ${solved ? C.emerald : C.border}`, opacity: solved ? 1 : 0.42 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.emerald }}>STEP 2 • SWAP MIRROR UNITS DIGIT</div>
+          <div style={{ fontFamily: MONO, fontSize: 21, fontWeight: 900, color: "#065F46", marginTop: 4 }}>
+            End {cfg.unitIn} → {cfg.unitOut}   ⇒   ∛{cfg.full} = {cfg.ans} ✓
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const CubeRootDecimalTrapDiagram: React.FC<{ stage: 0 | 1 }> = ({ stage }) => {
+  return (
+    <div style={{ display: "flex", gap: 22, width: "100%", alignItems: "stretch" }}>
+      <div style={{ flex: 1.15, background: "#FFFFFF", border: `2.5px solid ${C.sky}`, borderRadius: 24, padding: "18px 24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+          <span style={{ background: C.sky, color: "#FFFFFF", fontSize: 12, fontWeight: 900, padding: "5px 12px", borderRadius: 10 }}>
+            DECIMAL CUBE ROOTS &amp; TRAPS • PLACES ÷ 3!
+          </span>
+          <span style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink }}>3 Decimals → 1 Decimal!</span>
+        </div>
+
+        <svg viewBox="0 0 560 264" width="100%" height={244} style={{ display: "block", fontFamily: MONO }}>
+          <rect x="20" y="14" width="520" height="62" rx="14" fill={C.tealSoft} stroke={C.teal} strokeWidth="2.5" />
+          <text x="280" y="40" textAnchor="middle" fill={C.teal} fontSize="13.5" fontWeight="900">∛0.008  (3 DECIMAL PLACES ÷ 3 = 1 DECIMAL PLACE!)</text>
+          <text x="280" y="65" textAnchor="middle" fill={C.ink} fontSize="20" fontWeight="900">∛8 = 2  ⇒  ∛0.008 = 0.2 ✓</text>
+
+          <rect x="20" y="94" width="520" height="62" rx="14" fill={C.skySoft} stroke={C.sky} strokeWidth="2.5" />
+          <text x="280" y="120" textAnchor="middle" fill={C.sky} fontSize="13.5" fontWeight="900">∛0.000512  (6 DECIMAL PLACES ÷ 3 = 2 DECIMAL PLACES!)</text>
+          <text x="280" y="145" textAnchor="middle" fill={C.ink} fontSize="20" fontWeight="900">∛512 = 8  ⇒  ∛0.000512 = 0.08 ✓</text>
+
+          <g opacity={stage >= 1 ? 1 : 0.3}>
+            <rect x="20" y="176" width="520" height="72" rx="15" fill={C.coralSoft} stroke={C.coral} strokeWidth="2.5" />
+            <text x="280" y="204" textAnchor="middle" fill={C.coral} fontSize="14" fontWeight="900">BEGINNER DECIMAL TRAP WATCH!</text>
+            <text x="280" y="232" textAnchor="middle" fill={C.ink} fontSize="18" fontWeight="900">∛0.08 ≠ 0.2 ✗ (0.2³ = 0.008 — needs 3 places!)</text>
+          </g>
+        </svg>
+      </div>
+
+      <div style={{ flex: 0.95, display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: C.skySoft, border: `2px solid ${C.sky}` }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.sky }}>COUNT DECIMAL PLACES &amp; DIVIDE BY 3</div>
+          <div style={{ fontFamily: MONO, fontSize: 20, fontWeight: 900, color: C.ink, marginTop: 4 }}>3→1 place  •  6→2 places  •  9→3 places ✓</div>
+        </div>
+        <div style={{ padding: "14px 18px", borderRadius: 16, background: stage >= 1 ? C.coralSoft : "#F8FAFC", border: `2px solid ${stage >= 1 ? C.coral : C.border}`, opacity: stage >= 1 ? 1 : 0.42 }}>
+          <div style={{ fontSize: 12, fontWeight: 900, color: C.coral }}>EXAM TRAP ALERT</div>
+          <div style={{ fontFamily: MONO, fontSize: 19, fontWeight: 900, color: C.ink, marginTop: 4 }}>Always check 0.2 × 0.2 × 0.2 = 0.008!</div>
+        </div>
+      </div>
+    </div>
+  );
+};

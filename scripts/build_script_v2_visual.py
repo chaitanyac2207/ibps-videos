@@ -949,109 +949,209 @@ SCENES.extend([
     },
 
     # ------------------------------------------------------------------
-    # SCENE 17: 3-SECOND CUBE ROOTS (SWAP PORTAL & 3-DIGIT CURTAIN)
+    # SCENE 17: CUBE ROOTS FROM ZERO (CURTAIN PROOF, SWAP PAIRS & DECIMALS)
     # ------------------------------------------------------------------
     {
         "id": "vv_17_vedic_cuberoot",
-        "title": "3-Second Cube Roots (Swap-Pair Mirror & 3-Digit Shield)",
-        "category": "MODULE 3 • INSTANT CUBE ROOTS",
+        "title": "Cube Roots From Zero: Meaning, 3-Digit Shield, Swap Mirror & Decimals",
+        "category": "MODULE 3 • CUBE ROOTS FROM ZERO",
         "accent": PURPLE,
-        "lead": 0.7,
-        "tail": 1.6,
+        "lead": 0.8,
+        "tail": 1.8,
         "lines": [
             L(
-                "Cube Roots నిజానికి Square Roots కంటే రెండు రెట్లు సులభం! ఎందుకంటే ఇక్కడ రెండు options ఉండవు — ప్రతీ చివరి అంకెకి ఒక్కటే unique అంకె ఉంటుంది!",
-                "Cube roots అనేవి square roots కంటే చాలా easy, ఎందుకంటే ఇక్కడ ambiguity అస్సలు ఉండదు — ప్రతి last digit కి ఒక్కటే unique answer వస్తుంది.",
-                "cr_intro", 1.3, "piano_note"
+                "ఇప్పుడు Cube Roots (∛) ని అసలు తొందరపడకుండా Zero నుండి మెల్లగా నేర్చుకుందాం: 3 × 3 × 3 = 27 అనేది Cube! మరి 'ఏ నంబర్‌ని 3 సార్లు గుణిస్తే 27 వస్తుంది?' అని వెనక్కి అడగడమే Cube Root => ∛27 = 3 ✓!",
+                "ఇప్పుడు cube roots concept ని అసలు తొందరపడకుండా zero level నుంచి చాలా neatly గా నేర్చుకుందాం. ముందుగా cube కి ఇంకా cube root కి తేడా ఏమిటి? ఒక number ని దాంతో అదే three times multiply చేస్తే cube వస్తుంది — three times three times three equals twenty-seven. ఇప్పుడు దాన్ని రివర్స్ లో అడగండి: ఏ number ని three times multiply చేస్తే twenty-seven వస్తుంది? Answer three! అంటే ఆ root పైన tiny three పెడితే, three equal copies లో one copy బయటికి తీయమని అర్థం — cube root of twenty-seven equals three.",
+                "cr_zero", 1.6, "piano_note"
             ),
             L(
-                "ఈ Swap Mirror గుర్తుపెట్టుకోండి చాలు: కేవలం 2 ↔ 8, ఇంకా 3 ↔ 7 మాత్రమే తమలో తాము మారతాయి! మిగతా అన్ని అంకెలు (1->1, 4->4, 5->5, 6->6, 9->9, 0->0) అవే వస్తాయి!",
-                "కేవలం two pairs మాత్రమే swap అవుతాయి. Two swaps with eight, three swaps with seven. మిగతా అన్నీ — one, four, five, six, nine, zero — exactly same ఉంటాయి.",
-                "cr_mirror", 1.4, "pop"
+                "మరి Square Root లో చివరి 2 అంకెలు దాచాం, ఇక్కడ Cube Root లో ఎందుకు చివరి 3 అంకెలు దాస్తాం? ఎందుకంటే 10² = 100 లో 2 సున్నాలు, 10³ = 1,000 లో 3 సున్నాలు ఉంటాయి కనుక!",
+                "ఇక్కడే చాలామందికి వచ్చే first doubt clear చేసుకుందాం. Square roots లో last two digits ఎందుకు కట్ చేశాం, కానీ cube roots లో last three digits ఎందుకు కట్ చేస్తాం? కారణం చాలా simple! Ten squared equals one hundred — దీని చివర two zeros ఉంటాయి. కానీ ten cubed equals one thousand — దీని చివర three zeros ఉంటాయి! కాబట్టి twenty cubed eight thousand, thirty cubed twenty-seven thousand లాగా, tens digit ప్రభావం ఎప్పుడూ చివరి three digits కి ఎడమ వైపే ఉంటుంది.",
+                "cr_why_3cut", 1.6, "pop"
             ),
             L(
-                "Example 1: ∛6,859! Curtain తో చివరి 3 అంకెలు (859) దాచేయండి. బయట మిగిలింది కేవలం 6.",
-                "Trace cube root of six thousand eight hundred fifty-nine. Cover last three digits eight fifty-nine. Outside number left is six.",
-                "cr_ex1_a", 1.2, "click"
+                "ఇప్పుడు Cube Root ఎందుకు Square Root కంటే ఎంతో సులభమో కారణం చూడండి! కేవలం 2 ↔ 8, ఇంకా 3 ↔ 7 మాత్రమే తమలో తాము మారతాయి: 2³=8 & 8³=512; 3³=27 & 7³=343!",
+                "ఇంకో మంచి విషయం — cube roots అనేవి square roots కంటే నిజానికి చాలా easy! Square roots లో లాగా two options ఉండే తలనొప్పి ఇక్కడ అస్సలు ఉండదు. ఎందుకో proof చూడండి: two cubed eight, ఇంకా eight cubed five twelve ends in two — అంటే two ఇంకా eight ఒకదానికొకటి swap అవుతాయి! అలాగే three cubed twenty-seven ends in seven, ఇంకా seven cubed three forty-three ends in three — అంటే three ఇంకా seven swap అవుతాయి!",
+                "cr_mirror1", 1.6, "click"
             ),
             L(
-                "6 అనేది 1³ (1) కి ఇంకా 2³ (8) కి మధ్య ఉంది కనుక చిన్న cube 1 -> Tens digit = 1! చివరి 9 అస్సలు మారదు (9 -> 9) => Direct Answer 19 ✓!",
-                "Six lies between one cubed one and two cubed eight, so smaller tens digit is one. Last digit nine stays nine. Direct answer nineteen.",
-                "cr_ex1_b", 1.4, "chime"
+                "మిగతా 6 అంకెలు (1→1, 4→4, 5→5, 6→6, 9→9, 0→0) ఏ మాత్రం మారవు — అవే వస్తాయి! ప్రతీ చివరి అంకెకు ఒక్కటే answer వస్తుంది కనుక కన్ఫ్యూజనే లేదు ✓!",
+                "మరి మిగిలిన six digits పరిస్థితి ఏమిటి? One cubed one, four cubed sixty-four ends in four, five cubed one twenty-five ends in five, six cubed two sixteen ends in six, nine cubed seven twenty-nine ends in nine, ఇంకా zero ends in zero! అన్నీ same digits తోనే ఎండ్ అవుతాయి! కేవలం two-eight ఇంకా three-seven pairs మాత్రమే గుర్తుంటే చాలు, last digit చెప్పడానికి one second కూడా పట్టదు.",
+                "cr_mirror2", 1.6, "chime"
             ),
             L(
-                "Example 2 (Swap Pair): ∛5,832! చివరి 3 అంకెలు కప్పితే 5 (1³=1 & 2³=8 మధ్య -> 1). చివరి అంకె 2 అనేది 8 కి swap అవుతుంది => 18 ✓!",
-                "One more example: cube root of five thousand eight hundred thirty-two. Cover last three digits, five lies between one cubed and two cubed so tens is one. Last digit two swaps to eight. Answer eighteen.",
-                "cr_ex2", 1.4, "chime"
+                "ఇక ఎడమ వైపు అంకె కోసం ఈ 1³ నుండి 10³ Ruler గుర్తుంచుకోండి: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000! ఎప్పుడూ రెండు cubes మధ్యలో ఉన్నప్పుడు చిన్న cube నే ఎంచుకోండి ✓!",
+                "ఇప్పుడు left side digit చెప్పడానికి one cubed నుండి ten cubed దాకా ఈ small anchor ruler చూడండి: one, eight, twenty-seven, sixty-four, one twenty-five, two sixteen, three forty-three, five twelve, seven twenty-nine, one thousand. ఎడమ వైపున మిగిలిన number ఏ two cubes మధ్యలో ఉందో చూసి, ఎప్పుడూ smaller cube మాత్రమే తీసుకోవాలి — అస్సలు పెద్దది తీసుకోవద్దు.",
+                "cr_ruler", 1.6, "piano_note"
             ),
             L(
-                "12-second PAUSE & TRY! Swap Mirror వాడి solve చేయండి: 1) ∛12,167, ఇంకా 2) ∛32,768!",
-                "Pause and try cleanly! First, cube root of twelve thousand one hundred sixty-seven. Second, cube root of thirty-two thousand seven hundred sixty-eight.",
-                "pause_cr", 11.5, "rise"
+                "Example 1 Step A — ∛6,859: Curtain తో చివరి 3 అంకెలు (859) దాచేయండి! బయట మిగిలింది 6. ఇది 1³ (1) కి ఇంకా 2³ (8) కి మధ్యలో ఉంది కనుక చిన్న cube => Tens digit = 1!",
+                "ఇప్పుడు four clear examples మెల్లగా చేద్దాం. Example one: cube root of six thousand eight hundred fifty-nine. ముందు last three digits eight fifty-nine కవర్ చేయండి. ఎడమ వైపు కేవలం six మిగిలింది. Six అనేది one cubed one కి, two cubed eight కి మధ్యలో ఉంది — smaller number one కనుక tens digit equals one.",
+                "cr_ex1_a", 1.5, "click"
             ),
             L(
-                "Answers! 1) 12 అనేది 2³(8)–3³(27) మధ్య -> 2, last 7 swap 3 => 23 ✓! 2) 32 అనేది 3³(27)–4³(64) మధ్య -> 3, last 8 swap 2 => 32 ✓!",
-                "Check answers! Twelve lies between eight and twenty-seven so two, seven swaps to three, giving twenty-three. Thirty-two lies between twenty-seven and sixty-four so three, eight swaps to two, giving thirty-two.",
-                "ans_cr", 1.4, "chime"
+                "Example 1 Step B: చివరి అంకె 9 — ఇది swap pair కాదు కనుక 9 నే వస్తుంది! సో direct answer = 19 ✓! (Check: 19³ = 6,859!)",
+                "ఇప్పుడు చివరి digit nine చూడండి. Nine అనేది swap list లో లేదు కనుక exactly nine అలాగే వస్తుంది. Tens one ఇంకా units nine కలిపితే direct answer nineteen! ఏ rough work అక్కర్లేదు.",
+                "cr_ex1_b", 1.5, "chime"
+            ),
+            L(
+                "Example 2 Step A — ∛5,832: చివరి 3 అంకెలు (832) దాచండి! ఎడమ వైపు 5 (1³=1 & 2³=8 మధ్య) ఉంది కనుక చిన్నది = 1!",
+                "Example two: cube root of five thousand eight hundred thirty-two. మళ్ళీ last three digits eight thirty-two కవర్ చేస్తే, left side five మిగిలింది. Five also one cubed కి two cubed కి మధ్యలో ఉంది కాబట్టి tens digit equals one.",
+                "cr_ex2_a", 1.5, "pop"
+            ),
+            L(
+                "Example 2 Step B: చివరి అంకె 2! మన Swap Mirror లో 2 ↔ 8 మారుతుంది కనుక, units digit = 8 => ∛5,832 = 18 ✓!",
+                "ఇప్పుడు last digit two చూడండి. మన swap mirror లో two swaps with eight కాబట్టి units digit becomes eight! So cube root of five thousand eight hundred thirty-two equals eighteen.",
+                "cr_ex2_b", 1.5, "chime"
+            ),
+            L(
+                "Example 3 (పెద్ద 5-Digit నంబర్) — ∛50,653: చివరి 3 అంకెలు (653) దాచండి -> ఎడమ వైపు 50! ఇది 3³ (27) ఇంకా 4³ (64) మధ్య ఉంది -> చిన్నది 3! చివరి 3 ↔ 7 మారితే = 37 ✓!",
+                "ఇప్పుడు కాస్త పెద్ద five-digit exam example చూద్దాం: cube root of fifty thousand six hundred fifty-three. Last three digits six fifty-three కట్ చేస్తే ఎడమ వైపు fifty ఉంది. Fifty అనేది three cubed twenty-seven కి four cubed sixty-four కి మధ్యలో ఉంది, కాబట్టి smaller cube three తీసుకుంటాం. Last digit three swaps with seven, so direct answer thirty-seven!",
+                "cr_ex3_5digit", 1.6, "chime"
+            ),
+            L(
+                "Example 4 (6-Digit Mains) — ∛175,616: చివరి 3 అంకెలు (616) దాచండి -> 175! ఇది 5³ (125) ఇంకా 6³ (216) మధ్య -> చిన్నది 5! చివరి 6 → 6 అలాగే ఉంటుంది => 56 ✓!",
+                "ఇప్పుడు six-digit Mains level example: cube root of one lakh seventy-five thousand six hundred sixteen. Last three digits six sixteen కవర్ చేస్తే ఎడమ వైపు one seventy-five ఉంది. ఇది five cubed one twenty-five కి six cubed two sixteen కి మధ్యలో ఉంది కాబట్టి smaller number five! Last digit six stays six, answer fifty-six! Six-digit number కూడా three seconds లో అయిపోయింది.",
+                "cr_ex4_6digit", 1.6, "chime"
+            ),
+            L(
+                "Decimal Cube Root Rule (Places ÷ 3): ∛0.008 లో 3 decimal స్థానాలు ఉన్నాయి — 3 ÷ 3 = 1 స్థానం! ∛8 = 2 కనుక 0.2 ✓! అలాగే ∛0.000512 (6 స్థానాలు ÷ 3 = 2) => 0.08 ✓!",
+                "ఇప్పుడు Simplification లో ఎక్కువగా వచ్చే decimal cube roots చాలా సులువుగా చూద్దాం. Point తర్వాత ఎన్ని decimal places ఉన్నాయో count చేసి three తో divide చేయండి! ఉదాహరణకు cube root of zero point zero zero eight లో point తర్వాత three places ఉన్నాయి — three divided by three equals one decimal place, ఇంకా cube root of eight equals two, so answer zero point two! అలాగే zero point zero zero zero five twelve లో six places ఉన్నాయి — six divided by three equals two places, cube root of five twelve is eight, so zero point zero eight.",
+                "cr_decimal", 1.7, "pop"
+            ),
+            L(
+                "Trap Alert! ∛0.08 కి answer 0.2 అస్సలు కాదు ❌! ఎందుకంటే 0.2³ = 0.008 (కనీసం 3 లేదా 6 decimal స్థానాలు ఉండాలి)! అలాగే ఎడమవైపు ఎప్పుడూ చిన్న cube నే తీయాలి!",
+                "ఇక్కడే ఒక small beginner trap జాగ్రత్తగా గమనించండి. Exam లో cube root of zero point zero eight అడిగితే తొందరపడి zero point two పెట్టకండి! ఎందుకంటే zero point two ని three times multiply చేస్తే zero point zero zero eight వస్తుంది, point తర్వాత three places ఉండాలి. Always multiply back mentally to double-check!",
+                "cr_trap", 1.6, "click"
+            ),
+            L(
+                "14-second CALM PAUSE & TRY! తొందరపడకుండా step by step వేయండి: 1) ∛12,167,  2) ∛32,768,  3) ∛0.000064!",
+                "ఇప్పుడు fourteen seconds calm pause and try. నేర్చుకున్న steps తో తొందరపడకుండా try చేయండి. Question one: cube root of twelve thousand one hundred sixty-seven. Question two: cube root of thirty-two thousand seven hundred sixty-eight. Question three: cube root of zero point zero zero zero zero sixty-four.",
+                "pause_cr", 13.5, "rise"
+            ),
+            L(
+                "Step-by-Step Answers! 1) 12 (2³..3³ → 2), 7↔3 => 23 ✓! 2) 32 (3³..4³ → 3), 8↔2 => 32 ✓! 3) 6 places ÷ 3 = 2 places, ∛64=4 => 0.04 ✓! ఇప్పుడు Cube Roots పూర్తిగా clear!",
+                "Step by step answers check చేసుకోండి. Question one: last three cover చేస్తే twelve మిగులుతుంది, two cubed ఇంకా three cubed మధ్యలో smaller two. Seven swaps with three కాబట్టి twenty-three! Question two: left thirty-two అంటే three cubed ఇంకా four cubed మధ్య smaller three, eight swaps with two కాబట్టి thirty-two! Question three: six decimal places divided by three equals two places, cube root of sixty-four equals four, కాబట్టి zero point zero four! ఇప్పుడు cube roots zero నుండి పూర్తిగా clear అయింది కదా!",
+                "ans_cr", 1.8, "chime"
             ),
         ],
     },
 
     # ------------------------------------------------------------------
-    # SCENE 18: FRACTION <-> PERCENTAGE BY VISUAL SLICING (4 FAMILIES + COMPARE)
+    # SCENE 18: FRACTIONS FROM ZERO -> BAR SLICING -> EXAM COMPARE (UNHURRIED)
     # ------------------------------------------------------------------
     {
         "id": "vv_18_fraction_percent_slicer",
-        "title": "The Golden Fraction ↔ % Table via 100% Bar Slicing",
-        "category": "MODULE 4 • FRACTIONS & PERCENTAGES",
+        "title": "Fractions From Zero: Meaning, 100% Bar Slicing & Box Split",
+        "category": "MODULE 4 • FRACTIONS FROM ZERO",
         "accent": TEAL,
-        "lead": 0.7,
-        "tail": 1.6,
+        "lead": 0.8,
+        "tail": 1.8,
         "lines": [
             L(
-                "ఇప్పుడు మొత్తం Bank Exam Maths కే ప్రాణమైన Fraction-to-Percent Table ని బట్టీ కాకుండా 100% Bar ని కట్ చేస్తూ 4 families గా నేర్చుకుందాం! అసలు 'Percent' అంటే 'Per 100'!",
-                "ఇప్పుడు most valuable tool in the whole exam — fraction to percentage conversion. దీన్ని బట్టీ పట్టకుండా one hundred bar ని cut చేస్తూ four families గా చూద్దాం.",
-                "fp_intro", 1.3, "piano_note"
+                "ఇప్పుడు Fractions ని అసలు తొందరపడకుండా Zero నుండి చాలా మెల్లగా నేర్చుకుందాం: 3/4 అంటే కింది 4 ఒక బార్ ని సమానంగా కట్ చేసే ముక్కలు, పై 3 మనం తీసుకున్న ముక్కలు!",
+                "ఇప్పుడు fractions concept ని అసలు తొందరపడకుండా zero level నుంచి చాలా neatly గా నేర్చుకుందాం. ముందుగా fraction అంటే ఏమిటి? ఉదాహరణకు three by four తీసుకుంటే, కింద ఉన్న number four మొత్తం ఒక full bar ని ఎన్ని equal pieces గా cut చేశామో చెప్తుంది. పైన ఉన్న number three, ఆ pieces లో మనం ఎన్ని pieces తీసుకున్నామో చెప్తుంది. ఇంకా కింద denominator ఎప్పుడూ zero అవ్వదు.",
+                "fp_zero", 1.5, "piano_note"
             ),
             L(
-                "Family 1 — Half, Quarter & Eighths Slicing! మొత్తం బార్ = 100%. సగం (1/2) = 50%. మళ్ళీ సగం (1/4) = 25%. ఇంకో సగం (1/8) = 12.5%! దానిలోనూ సగం (1/16) = 6.25%!",
-                "Family one, halving chain. Full bar hundred percent. Half is fifty percent. Quarter is twenty-five percent. One-eighth is twelve point five percent. One-sixteenth is six point two five percent.",
-                "fp_fam1", 1.5, "pop"
+                "మరి Fraction ఇంకా Percentage ఎందుకు ఒకటే? మొత్తం 1 ఫుల్ బార్ = 100%! కనుక 100% ని కింది 4 ముక్కలుగా కట్ చేస్తే ఒక ముక్క 25% -> 3 ముక్కలు = 75% ✓!",
+                "ఇప్పుడు fractions ఇంకా percentages ఎందుకు ఒకే నాణానికి two sides గా ఉంటాయో చూడండి. మనం తీసుకునే పూర్తి bar ఎప్పుడూ one hundred percent ఉంటుంది కదా! దాన్ని four equal pieces గా cut చేస్తే, ఒక్కో piece value one hundred divided by four అంటే twenty-five percent వస్తుంది. Three pieces కావాలంటే three times twenty-five equals seventy-five percent! అస్సలు బట్టీ పట్టాల్సిన అవసరమే లేదు.",
+                "fp_why_pct", 1.6, "pop"
             ),
             L(
-                "అంతే! 1/8 = 12.5% తెలిస్తే దాని multiples ఆటోమేటిక్: 3/8 = 37.5%, 5/8 = 62.5%, ఇంకా 7/8 = 87.5%! Bank DI లో ఇవి లేకుండా ఒక్క పేపర్ రాదు.",
-                "Once you see one-eighth is twelve point five, multiples unlock instantly: three-eighths thirty-seven point five, five-eighths sixty-two point five, seven-eighths eighty-seven point five.",
-                "fp_fam1m", 1.4, "click"
+                "Family 1 — సగం చేసే చైన్: పూర్తి బార్ = 100%. సగం (1/2) = 50%. మళ్ళీ దానిలో సగం (1/4) = 25% (అందుకే 3 ముక్కలు 3/4 = 75%)!",
+                "ఇప్పుడు బట్టీ లేకుండా four small families గా మొత్తం table ని కళ్ళతో చూద్దాం. Family one, halving chain — అంటే ప్రతిసారి సరిగ్గా సగం చేయడం. Full bar one hundred percent. దాన్ని సరిగ్గా two pieces చేస్తే, one half equals fifty percent. మళ్ళీ ఆ half లో ఇంకో half చేస్తే, four pieces అవుతాయి — అంటే one-fourth equals twenty-five percent, ఇంకా three-fourths equals seventy-five percent.",
+                "fp_fam1a", 1.5, "click"
             ),
             L(
-                "Family 2 — Thirds & Sixths: 1/3 = 33.33% (2/3 = 66.67%), సగం 1/6 = 16.67%, 1/9 = 11.11%, 1/11 = 9.09%, 1/12 = 8.33%! చూసారా 9 ఇంకా 11 ఒకదానికొకటి రివర్స్ గా ఉంటాయి!",
-                "Family two, thirds family: one-third thirty-three point three three, two-thirds sixty-six point six seven, one-sixth sixteen point six seven, one-twelfth eight point three three. And notice one-ninth eleven point one one swaps with one-eleventh nine point zero nine.",
-                "fp_fam2", 1.5, "pop"
+                "మళ్ళీ సగం చేయండి: 25% లో సగం చేస్తే 8 ముక్కలు -> 1/8 = 12.5%! దానిలోనూ సగం చేస్తే 16 ముక్కలు -> 1/16 = 6.25% ✓!",
+                "ఇదే cutting ని ఇంకొక్కసారి ముందుకు తీసుకెళ్దాం. One-fourth అంటే twenty-five percent లో మళ్ళీ half చేయండి — ఇప్పుడు eight pieces అవుతాయి, అంటే one-eighth equals twelve point five percent. ఇంకోసారి half చేస్తే sixteen pieces, అంటే one-sixteenth equals six point two five percent! ఒక్కొక్క step సగం చేస్తూ పోవడమే.",
+                "fp_fam1b", 1.5, "pop"
             ),
             L(
-                "Family 3 — Fifths, Tenths & Remaining Primes (1/13–1/20): 1/5 = 20% (4/5=80%), 1/10 = 10%, 1/13 = 7.69%, 1/14 = 7.14%, 1/15 = 6.67%, 1/17 = 5.88%, 1/18 = 5.55%, 1/19 = 5.26%, 1/20 = 5%! Bonus: 5/6 = 83.33% & 125% = 5/4!",
-                "Family three covers fifths through twentieths: one-fifth twenty percent, one-tenth ten percent, one-thirteenth seven point six nine, one-fourteenth seven point one four, one-fifteenth six point six seven, one-seventeenth five point eight eight, one-eighteenth five point five five, one-nineteenth five point two six, one-twentieth five percent. Also five-sixths is eighty-three point three three and one twenty-five percent is five-fourths.",
-                "fp_fam3", 1.5, "click"
+                "1 ముక్క (1/8) = 12.5% అని తెలిస్తే చాలు: 3 ముక్కలు (3/8) = 37.5%, 5 ముక్కలు (5/8) = 62.5%, ఇంకా 7 ముక్కలు (7/8) = 100% − 12.5% = 87.5% ✓!",
+                "ఒక్కసారి one piece equals twelve point five percent అని గుర్తుంటే చాలు — దాని multiples అన్నీ count చేయొచ్చు. Three pieces అంటే three-eighths equals thirty-seven point five percent. Five pieces అంటే five-eighths equals sixty-two point five percent. ఇంకా seven-eighths అంటే full one hundred percent లో నుంచి ఒక్క piece twelve point five తీసేస్తే eighty-seven point five percent! Bank exam Data Interpretation లో ఇవి చాలా ఎక్కువగా వస్తాయి.",
+                "fp_fam1m", 1.6, "chime"
             ),
             L(
-                "Family 4 — Magic 7ths Wheel (14.28% Pattern!): 1/7 = 14.29%, 2/7 = 28.57%, 3/7 = 42.86%, 4/7 = 57.14%, 5/7 = 71.43%, 6/7 = 85.71%! అన్నీ దాదాపు 14 ఎక్కం multiples!",
-                "Family four, the sevenths pattern: one-seventh fourteen point two nine, two-sevenths twenty-eight point five seven, three-sevenths forty-two point eight six, four-sevenths fifty-seven point one four, five-sevenths seventy-one point four three, six-sevenths eighty-five point seven one.",
-                "fp_fam4", 1.5, "pop"
+                "Family 2 — 100% ని 3 ముక్కలుగా కట్ చేస్తే: 1/3 = 33.33%, ఇంకా రెండు ముక్కలు 2/3 = 66.67% ✓!",
+                "ఇప్పుడు Family two: three తో cut చేయడం. One hundred percent ని three equal parts చేస్తే one-third equals thirty-three point three three percent. మరి two parts కావాలంటే double చేయండి — two-thirds equals sixty-six point six seven percent.",
+                "fp_fam2a", 1.5, "piano_note"
             ),
             L(
-                "Bonus Visual Compare — ఏ ఫ్రాక్షన్ పెద్దది (5/9 vs 4/7)? Cross Up-Arrows వేయండి: ఎడమ పైకి 5 × 7 = 35, కుడి పైకి 4 × 9 = 36! 36 పెద్దది కనుక 4/7 పెద్దది ✓!",
-                "Compare two fractions instantly with upward cross arrows: five-ninths versus four-sevenths. Left up five times seven thirty-five, right up four times nine thirty-six. Thirty-six wins, so four-sevenths is bigger.",
-                "fp_cmp", 1.4, "chime"
+                "1/3 (33.33%) లో సగం చేస్తే 1/6 = 16.67% (కనుక 5/6 = 100% − 16.67% = 83.33%!). దానిలో సగం 1/12 = 8.33% ✓!",
+                "ఇప్పుడు ఆ one-third value లో సగం చేయండి: thirty-three point three three లో half అంటే sixteen point six seven percent, ఇదే one-sixth! అప్పుడు five-sixths అంటే full one hundred percent లోంచి ఒక్క one-sixth తీసేయడమే — eighty-three point three three percent. అలాగే one-sixth లో మళ్ళీ half చేస్తే one-twelfth equals eight point three three percent.",
+                "fp_fam2b", 1.6, "pop"
             ),
             L(
-                "12-second PAUSE & TRY! Fraction Slicer తో solve చేయండి: 1) 7/16 as %, 2) 3/8 of 640, 3) 5/12 of 960!",
-                "Pause and try! First, seven-sixteenths as a percentage. Second, three-eighths of six hundred forty. Third, five-twelfths of nine hundred sixty.",
-                "pause_fp", 11.5, "rise"
+                "అద్భుతమైన 9 ⇄ 11 అద్దం మ్యాజిక్: 1/9 అంటే 11 వరుస (11.11%), ఇంకా 1/11 అంటే 09 వరుస (9.09%)! కాబట్టి 2/9 = 22.22%, 2/11 = 18.18% ✓!",
+                "ఈ family లో ఒక smart mirror trick చూడండి — nine ఇంకా eleven అద్దంలా తిరుగుతాయి! One hundred divided by nine చేస్తే one-ninth equals eleven point one one percent వస్తుంది — అంతా eleven pattern. One-eleventh అంటే సరిగ్గా ఉల్టా — nine point zero nine percent! కాబట్టి two-ninths అంటే twenty-two point two two, ఇంకా two-elevenths అంటే eighteen point one eight. ఎప్పుడూ confuse అవ్వరు.",
+                "fp_fam2_mirror", 1.6, "chime"
             ),
             L(
-                "Answers! 1) 7 × 6.25% = 43.75% ✓! 2) 640÷8 = 80, ×3 = 240 ✓! 3) 960÷12 = 80, ×5 = 400 ✓!",
-                "Check answers! Seven-sixteenths equals forty-three point seven five percent. Three-eighths of six forty equals two forty. And five-twelfths of nine sixty equals four hundred.",
-                "ans_fp", 1.4, "chime"
+                "Family 3A — సులువైన 5లు & 10లు: 1/5 = 20% (2/5=40%, 3/5=60%, 4/5=80%), 1/10 = 10%, 1/15 = 6.67%, 1/20 = 5%!",
+                "ఇప్పుడు Family three A — చాలా easy fifths ఇంకా tenths. One hundred divided by five equals twenty percent కాబట్టి: one-fifth twenty, two-fifths forty, three-fifths sixty, four-fifths eighty percent. అలాగే one-tenth ten percent, one-fifteenth six point six seven percent, ఇంకా one-twentieth equals five percent.",
+                "fp_fam3a", 1.5, "click"
+            ),
+            L(
+                "పై సంఖ్య పెద్దదైతే (Improper 5/4)? 4/4 (ఒక ఫుల్ బార్ = 100%) + 1/4 (25%) కలిపి 5/4 = 125% ✓! అంటే ఒక పూర్తి దానికంటే ఎక్కువే!",
+                "ఇక్కడ ఇంకో beginner doubt clear చేసుకుందాం: పైన number కింది number కంటే పెద్దగా ఉంటే, ఉదాహరణకు five by four అంటే ఏమిటి? Four by four అంటే ఒక full hundred percent bar! దానితో ఇంకో extra one-fourth, అంటే twenty-five percent slice కలిపితే five-fourths equals one twenty-five percent! అంతే తప్ప భయపడాల్సిందేమీ లేదు.",
+                "fp_improper", 1.6, "pop"
+            ),
+            L(
+                "1/13 నుండి 1/19 బట్టీ కొట్టొద్దు! 1/14 అంటే 1/7 (14.28%) లో సగం = 7.14%! అలాగే 1/18 అంటే 1/9 (11.11%) లో సగం = 5.55%!",
+                "ఇప్పుడు Family three B లో thirteen నుంచి nineteen దాకా ఉన్న numbers ని అస్సలు బట్టీ పట్టకండి. ముందు even numbers చూడండి: one-fourteenth అంటే one-seventh లో సరిగ్గా half, అంటే fourteen point two eight లో సగం seven point one four percent! అలాగే one-eighteenth అంటే one-ninth లో half, eleven point one one లో సగం five point five five percent.",
+                "fp_primes1", 1.6, "piano_note"
+            ),
+            L(
+                "ఇక మిగిలినవి మూడే prime numbers: 1/13 = 7.69%, 1/17 = 5.88%, ఇంకా 1/19 = 5.26%! గమనించండి — 17, 18, 19 వరుసగా 5.88 → 5.55 → 5.26 దిగుతాయి ✓!",
+                "మరి prime denominators only three మిగిలాయి: one-thirteenth equals seven point six nine percent, one-seventeenth equals five point eight eight percent, ఇంకా one-nineteenth equals five point two six percent. గమనించారా — seventeen, eighteen, nineteen వరుసగా five point eight eight, five point five five, five point two six అని మెల్లగా తగ్గుతూ వెళ్తాయి!",
+                "fp_primes2", 1.6, "pop"
+            ),
+            L(
+                "Family 4 — Magic 7ths (14 ఎక్కం చాలు!): 1/7 = 14.29%, 2/7 = 28.57%, 3/7 = 42.86% — అన్నీ 14 multiples (14, 28, 42)!",
+                "ఇప్పుడు చాలామందిని కన్ఫ్యూజ్ చేసే sevenths family ని సులువుగా చూద్దాం. One-seventh equals fourteen point two nine percent. దీని కోసం కేవలం fourteen table గుర్తుపెట్టుకోండి: fourteen ones fourteen point two nine, fourteen twos twenty-eight point five seven, fourteen threes forty-two point eight six!",
+                "fp_fam4a", 1.5, "click"
+            ),
+            L(
+                "మరి 4/7, 5/7, 6/7 కి ఒక్కటే +1 ఎందుకు పెరుగుతుంది (57.14%, 71.43%, 85.71%)? ఎందుకంటే చివరి .285 × 4 = +1.14 పెరుగుతుంది కనుక ✓!",
+                "ఇక్కడే ఒక small doubt వస్తుంది — four-sevenths కి fifty-six బదులు fifty-seven point one four, five-sevenths కి seventy బదులు seventy-one point four three, ఇంకా six-sevenths కి eighty-five point seven one ఎందుకు వస్తాయి? ఎందుకంటే ఆ చివర ఉన్న point two eight five ని four లేదా five తో multiply చేసినప్పుడు అది one కంటే ఎక్కువ అవ్వడంతో plus one కలుస్తుంది! ఇప్పుడైతే sevenths family ఎప్పటికీ మర్చిపోరు.",
+                "fp_fam4b", 1.6, "chime"
+            ),
+            L(
+                "ఇప్పుడు Exam Question లో 'Fraction of a Number' (3/8 of 640) ఎలా చేయాలో చూడండి: మొత్తం 640 ని ముందు కింది 8 సమాన బాక్సుల్లోకి పంచండి -> 640 ÷ 8 = 80!",
+                "ఇప్పుడు exam లో direct గా three-eighths of six forty అడిగితే ఎలా చేయాలో visual గా చూద్దాం. మొత్తం six forty ని ఒక పెద్ద chocolate bar అనుకోండి. కింద eight ఉంది కాబట్టి, ఆ six forty ని eight equal boxes గా divide చేయండి — ముందు ఎప్పుడూ denominator తోనే divide చేయాలి! Six forty divided by eight అంటే, ఒక్కో box value eighty.",
+                "fp_of1_q", 1.5, "pop"
+            ),
+            L(
+                "ఇప్పుడు పై సంఖ్య 3 కాబట్టి ఆ 80 లో 3 ఆకుపచ్చ బాక్సులు ఎంచుకోండి: 80 + 80 + 80 = 240 ✓! ముందే భాగించి ఆ తర్వాతే గుణించాలి!",
+                "ఇప్పుడు పైన numerator లో three ఉంది కాబట్టి, ఆ eight boxes లో నుంచి కేవలం three boxes ని pick చేసుకోండి. Eighty plus eighty plus eighty, అంటే three times eighty equals two forty! రూల్ చాలా సింపుల్: ముందు bottom తో divide చేయండి, ఆ తర్వాతే top తో multiply చేయండి.",
+                "fp_of1_a", 1.5, "chime"
+            ),
+            L(
+                "ఇంకో ఉదాహరణ 5/12 of 960: 960 ని 12 బాక్సులుగా పంచితే 1 బాక్స్ = 960 ÷ 12 = 80! అందులో 5 బాక్సులు తీసుకుంటే 5 × 80 = 400 ✓!",
+                "అలాగే five-twelfths of nine sixty చూడండి. ముందు nine sixty ని twelve equal boxes గా కట్ చేయండి — nine sixty divided by twelve equals eighty. ఇప్పుడు పైన five ఉంది కాబట్టి five times eighty equals four hundred!",
+                "fp_of2", 1.5, "chime"
+            ),
+            L(
+                "రెండు Fractions లో ఏది పెద్దది (5/9 vs 4/7)? రెండింటినీ ఒకే 63 ముక్కల కేక్ లోకి మారిస్తే 35/63 vs 36/63! అంటే కింది నుండి పైకి బాణాలు: 35 vs 36 ⇒ 4/7 పెద్దది ✓!",
+                "ఇప్పుడు చివరి trick — two fractions లో ఏది పెద్దదో compare చేయడం. ఉదాహరణకు five by nine ఇంకా four by seven. Cross multiply ఎందుకు చేస్తామో కారణం చూడండి: రెండింటినీ ఒకే common size sixty-three pieces లోకి మార్చితే, five by nine becomes thirty-five out of sixty-three, ఇంకా four by seven becomes thirty-six out of sixty-three! అందుకే exam లో direct గా bottom నుండి top కి cross arrows వేస్తే left side thirty-five, right side thirty-six వస్తుంది — four by seven is bigger!",
+                "fp_cmp_why", 1.6, "piano_note"
+            ),
+            L(
+                "Bonus '1 ముక్క తక్కువ' షార్ట్‌కట్ (7/8 vs 5/6): పూర్తి బార్ కి 7/8 లో 1/8 (12.5%) తక్కువ, 5/6 లో 1/6 (16.67%) తక్కువ! తక్కువ తగ్గిన 7/8 ఏ పెద్దది ✓!",
+                "ఒక్కొక్కసారి cross multiply కూడా అక్కర్లేదు — ఈ one-slice-missing trick చూడండి: seven by eight ఇంకా five by six. ఇక్కడ full one whole అవ్వడానికి seven by eight కి ఒక్క one-eighth, అంటే twelve point five percent తక్కువ. Five by six కి one-sixth, అంటే sixteen point six seven percent తక్కువ. ఏదైతే తక్కువ తిన్నామో అదే పెద్దది మిగిలింది కదా — so seven-eighths is bigger!",
+                "fp_cmp_short", 1.6, "pop"
+            ),
+            L(
+                "14-second CALM PAUSE & TRY! మెల్లగా solve చేయండి: 1) 7/16 as %,  2) 5/12 of 960,  3) ఏది పెద్దది: 5/9 vs 4/7?",
+                "ఇప్పుడు fourteen seconds calm pause and try. నేర్చుకున్న visual steps తో తొందరపడకుండా try చేయండి. Question one: seven-sixteenths as a percentage. Question two: five-twelfths of nine sixty. Question three: which is bigger, five-ninths or four-sevenths?",
+                "pause_fp", 13.5, "rise"
+            ),
+            L(
+                "Step-by-Step Answers! 1) 7 × 6.25% = 43.75% ✓! 2) (960÷12=80) × 5 = 400 ✓! 3) 35 vs 36 ⇒ 4/7 ✓! ఇప్పుడు Fractions మొత్తం clear!",
+                "Step by step answers check చేసుకోండి. Question one: one-sixteenth equals six point two five percent, so seven pieces equal seven times six point two five equals forty-three point seven five percent. Question two: nine sixty divided by twelve equals eighty, times five equals four hundred. Question three: upward cross arrows give five times seven thirty-five, four times nine thirty-six, so four-sevenths is bigger! ఇప్పుడు fractions concept zero నుండి పూర్తిగా clear అయింది కదా!",
+                "ans_fp", 1.8, "chime"
             ),
         ],
     },

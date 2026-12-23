@@ -78,6 +78,14 @@ export const COURSE_CATALOG: CourseCatalogEntry[] = [
     exportName: "IBPSVideo3",
     loadModule: () => import("../IBPSVideo3") as unknown as Promise<CourseModule>,
   },
+  {
+    id: "CrackIBPSPO-Video3-Visual",
+    shortLabel: "V3 Visual",
+    title: "Video 3 Visual: 61-Min Visual & Vedic Simplification & Approximation Masterclass",
+    audioFolder: "v3_visual",
+    exportName: "IBPSVideo3Visual",
+    loadModule: () => import("../IBPSVideo3Visual") as unknown as Promise<CourseModule>,
+  },
 ];
 
 export async function loadCourse(

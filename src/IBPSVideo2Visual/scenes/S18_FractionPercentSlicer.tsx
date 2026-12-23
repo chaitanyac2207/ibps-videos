@@ -1,107 +1,141 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { FractionBarSlicerDiagram } from "../diagrams";
-import { FractionCrossCompareDiagram } from "../vedicDiagrams";
+import {
+  FractionFifthsSeventhsDiagram,
+  FractionHalvingVisualDiagram,
+  FractionMeaningVisualDiagram,
+  FractionOfNumberAndCompareDiagram,
+  FractionThirdsMirrorDiagram,
+} from "../vedicDiagrams";
 import { C, MONO } from "../theme";
 import { useSceneTiming } from "../timing";
-import { GlowCard, MathTraceBoard, PauseTryBar, PhaseRibbon } from "../ui";
+import { GlowCard, PauseTryBar, PhaseRibbon } from "../ui";
 
 export const S18_FractionPercentSlicer: React.FC<{ dur: number }> = () => {
   const f = useCurrentFrame();
   const { reached, pauseRing } = useSceneTiming(f, 17);
 
-  const phase = reached("pause_fp") ? "TRY" : reached("fp_cmp") ? "EXAM" : "WHAT";
-  const ring = pauseRing("pause_fp", "ans_fp", 12);
+  const phase = reached("pause_fp")
+    ? "TRY"
+    : reached("fp_cmp_why")
+    ? "EXAM"
+    : reached("fp_of1_q")
+    ? "VEDIC"
+    : reached("fp_why_pct")
+    ? "WHY"
+    : "WHAT";
+  const ring = pauseRing("pause_fp", "ans_fp", 14);
+
+  const halvesStage: 0 | 1 | 2 = reached("fp_fam1m") ? 2 : reached("fp_fam1b") ? 1 : 0;
+  const thirdsStage: 0 | 1 | 2 = reached("fp_fam2_mirror") ? 2 : reached("fp_fam2b") ? 1 : 0;
 
   return (
-    <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 14 }}>
-      <PhaseRibbon activePhase={phase} vedicName="100% BAR SLICER" />
+    <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 16 }}>
+      <PhaseRibbon activePhase={phase} vedicName="CAKE SLICER & BOX SPLIT" />
 
-      {/* Intro Visual Slicing Bars for 1/2, 1/4, 1/8 */}
-      {!reached("fp_fam1m") && (
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          <FractionBarSlicerDiagram denom={2} num={1} pctLabel="50%" accent={C.teal} />
-          {reached("fp_fam1") && (
-            <>
-              <FractionBarSlicerDiagram denom={4} num={1} pctLabel="25%" accent={C.sky} />
-              <FractionBarSlicerDiagram denom={8} num={1} pctLabel="12.5% (1/16 = 6.25%)" accent={C.gold} />
-            </>
-          )}
-        </div>
+      {/* 1. Zero-Level Meaning of Fractions + Link to 100% */}
+      {!reached("fp_fam1a") && <FractionMeaningVisualDiagram showPctLink={reached("fp_why_pct")} />}
+
+      {/* 2. Family 1: Halving Slicer (1/2 -> 1/4 -> 1/8 -> 1/16 & 3/8, 5/8, 7/8) */}
+      {reached("fp_fam1a") && !reached("fp_fam2a") && <FractionHalvingVisualDiagram stage={halvesStage} />}
+
+      {/* 3. Family 2: Thirds Tree & 9 <-> 11 Mirror */}
+      {reached("fp_fam2a") && !reached("fp_fam3a") && <FractionThirdsMirrorDiagram stage={thirdsStage} />}
+
+      {/* 4A. Family 3A: Friendly Fifths & Over-100% (5/4 = 125%) */}
+      {reached("fp_fam3a") && !reached("fp_primes1") && (
+        <FractionFifthsSeventhsDiagram mode="fifths" stage={reached("fp_improper") ? 1 : 0} />
       )}
 
-      {/* Family Multiples & Complete Families */}
-      {reached("fp_fam1m") && !reached("fp_fam2") && (
-        <MathTraceBoard
-          badge="FAMILY 1 • EIGHTHS UNLOCKED BY 1/8 = 12.5%"
-          prompt="3/8, 5/8 & 7/8 Are Exam Gold!"
-          accent={C.gold}
-          greenGlow
-          rows={[
-            { id: "e1", tag: "1/8 & 3/8", expr: "1/8 = 12.5%   |   3/8 = 3 × 12.5% = 37.5% ✓", tone: "teal", revealed: true },
-            { id: "e2", tag: "5/8 & 7/8", expr: "5/8 = 62.5%   |   7/8 = 87.5% ✓", note: "Most frequent DI percents!", tone: "green", revealed: true, active: true },
-          ]}
-        />
+      {/* 4B. Family 3B: Deriving 1/13 to 1/19 via Half Cuts (Zero Blind Memorizing) */}
+      {reached("fp_primes1") && !reached("fp_fam4a") && (
+        <FractionFifthsSeventhsDiagram mode="primes" stage={reached("fp_primes2") ? 1 : 0} />
       )}
 
-      {reached("fp_fam2") && !reached("fp_fam3") && (
-        <MathTraceBoard
-          badge="FAMILY 2 • THIRDS, SIXTHS, NINTHS & ELEVENTHS"
-          prompt="Notice 9 and 11 Mirror Each Other!"
-          accent={C.purple}
-          greenGlow
-          rows={[
-            { id: "t1", tag: "THIRDS", expr: "1/3 = 33.33%  •  2/3 = 66.67%  •  1/6 = 16.67%  •  1/12 = 8.33%", tone: "purple", revealed: true },
-            { id: "t2", tag: "9 ⇄ 11 MIRROR", expr: "1/9 = 11.11%   ⇄   1/11 = 9.09% ✓", note: "Swap 11 & 09!", tone: "green", revealed: true, active: true },
-          ]}
-        />
+      {/* 5. Family 4: Magic Sevenths (14-Table + Leftover Bump) */}
+      {reached("fp_fam4a") && !reached("fp_of1_q") && (
+        <FractionFifthsSeventhsDiagram mode="sevenths" stage={reached("fp_fam4b") ? 1 : 0} />
       )}
 
-      {reached("fp_fam3") && !reached("fp_fam4") && (
-        <MathTraceBoard
-          badge="FAMILY 3 • FIFTHS THROUGH TWENTIETHS (1/5 – 1/20)"
-          prompt="Complete Remaining Reference Values"
-          accent={C.sky}
-          greenGlow
-          rows={[
-            { id: "f1", tag: "5ths & 10ths", expr: "1/5 = 20%  •  4/5 = 80%  •  1/10 = 10%  •  1/15 = 6.67%  •  1/20 = 5%", tone: "sky", revealed: true },
-            { id: "f2", tag: "PRIMES & >100%", expr: "1/13 = 7.69%  •  1/14 = 7.14%  •  1/17 = 5.88%  •  1/18 = 5.55%  •  1/19 = 5.26%", tone: "teal", revealed: true },
-            { id: "f3", tag: "EXTRAS", expr: "5/6 = 83.33%   |   125% = 5/4 ✓", tone: "green", revealed: true, active: true },
-          ]}
-        />
+      {/* 6A. Visual "Fraction OF a Number": Box Splitter 3/8 of 640 */}
+      {reached("fp_of1_q") && !reached("fp_of2") && (
+        <FractionOfNumberAndCompareDiagram mode="of_38" solved={reached("fp_of1_a")} />
       )}
 
-      {reached("fp_fam4") && !reached("fp_cmp") && (
-        <MathTraceBoard
-          badge="FAMILY 4 • MAGIC SEVENTHS (MULTIPLES OF ~14.28%)"
-          prompt="One Pattern Builds All Six Sevenths!"
-          accent={C.teal}
-          greenGlow
-          rows={[
-            { id: "sv1", tag: "1/7 – 3/7", expr: "1/7 = 14.29%   •   2/7 = 28.57%   •   3/7 = 42.86%", tone: "teal", revealed: true },
-            { id: "sv2", tag: "4/7 – 6/7", expr: "4/7 = 57.14%   •   5/7 = 71.43%   •   6/7 = 85.71% ✓", tone: "green", revealed: true, active: true },
-          ]}
-        />
+      {/* 6B. Box Splitter 5/12 of 960 */}
+      {reached("fp_of2") && !reached("fp_cmp_why") && <FractionOfNumberAndCompareDiagram mode="of_512" solved={true} />}
+
+      {/* 7A. Fraction Compare: Why Cross-Multiply Works (Common 63-Slice Cake) */}
+      {reached("fp_cmp_why") && !reached("fp_cmp_short") && (
+        <FractionOfNumberAndCompareDiagram mode="cmp_same_base" solved={true} />
       )}
 
-      {/* Visual Upward Cross-Arrow Fraction Compare */}
-      {reached("fp_cmp") && !reached("pause_fp") && <FractionCrossCompareDiagram />}
+      {/* 7B. Bonus "1-Slice Missing" Compare Shortcut (7/8 vs 5/6) */}
+      {reached("fp_cmp_short") && !reached("pause_fp") && (
+        <FractionOfNumberAndCompareDiagram mode="cmp_short" solved={true} />
+      )}
 
-      {/* Pause & Try */}
+      {/* 8. Calm 14-Second Pause & Try + Step-by-Step Visual Answers */}
       {reached("pause_fp") && (
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <PauseTryBar active={ring.active} progress={ring.progress} secondsRemaining15={ring.secondsRemaining} done={ring.done} promptText="12s PAUSE & TRY — FRACTION FAMILY SPEED" />
-          <div style={{ display: "flex", gap: 18 }}>
-            {[
-              { q: "1) 7/16 as %", a: "7 × 6.25% = 43.75% ✓" },
-              { q: "2) 3/8 of 640", a: "80 × 3 = 240 ✓" },
-              { q: "3) 5/12 of 960", a: "80 × 5 = 400 ✓" },
-            ].map((item) => (
-              <GlowCard key={item.q} greenGlow={reached("ans_fp")} style={{ flex: 1, textAlign: "center" }}>
-                <div style={{ fontFamily: MONO, fontSize: 28, fontWeight: 900, color: C.ink }}>{item.q}</div>
-                {reached("ans_fp") && <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.emerald, marginTop: 10 }}>{item.a}</div>}
-              </GlowCard>
-            ))}
+          <PauseTryBar
+            active={ring.active}
+            progress={ring.progress}
+            secondsRemaining15={ring.secondsRemaining}
+            done={ring.done}
+            promptText="14s CALM PAUSE & TRY — SOLVE FRACTIONS STEP BY STEP"
+          />
+          <div style={{ display: "flex", gap: 16 }}>
+            <GlowCard greenGlow={reached("ans_fp")} style={{ flex: 1 }}>
+              <div style={{ fontSize: 12.5, fontWeight: 900, color: C.teal }}>1) COUNT 1/16 SLICES AS %</div>
+              <div style={{ fontFamily: MONO, fontSize: 24, fontWeight: 900, color: C.ink, marginTop: 8 }}>
+                7/16 = ? %
+              </div>
+              {reached("ans_fp") && (
+                <div style={{ marginTop: 12, padding: "10px 12px", borderRadius: 12, background: "#FFFFFF", border: `1.5px solid ${C.emerald}` }}>
+                  <div style={{ fontFamily: MONO, fontSize: 17, fontWeight: 800, color: C.sub }}>
+                    1 slice = 1/16 = 6.25%
+                  </div>
+                  <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.emerald, marginTop: 4 }}>
+                    7 × 6.25% = 43.75% ✓
+                  </div>
+                </div>
+              )}
+            </GlowCard>
+
+            <GlowCard greenGlow={reached("ans_fp")} style={{ flex: 1 }}>
+              <div style={{ fontSize: 12.5, fontWeight: 900, color: C.purple }}>2) DIVIDE BY BOTTOM BOXES FIRST</div>
+              <div style={{ fontFamily: MONO, fontSize: 24, fontWeight: 900, color: C.ink, marginTop: 8 }}>
+                5/12 of 960 = ?
+              </div>
+              {reached("ans_fp") && (
+                <div style={{ marginTop: 12, padding: "10px 12px", borderRadius: 12, background: "#FFFFFF", border: `1.5px solid ${C.emerald}` }}>
+                  <div style={{ fontFamily: MONO, fontSize: 17, fontWeight: 800, color: C.sub }}>
+                    1 box = 960 ÷ 12 = 80
+                  </div>
+                  <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.emerald, marginTop: 4 }}>
+                    5 boxes = 5 × 80 = 400 ✓
+                  </div>
+                </div>
+              )}
+            </GlowCard>
+
+            <GlowCard greenGlow={reached("ans_fp")} style={{ flex: 1 }}>
+              <div style={{ fontSize: 12.5, fontWeight: 900, color: C.gold }}>3) BOTTOM → UP CROSS COMPARE</div>
+              <div style={{ fontFamily: MONO, fontSize: 24, fontWeight: 900, color: C.ink, marginTop: 8 }}>
+                Bigger: 5/9 or 4/7 ?
+              </div>
+              {reached("ans_fp") && (
+                <div style={{ marginTop: 12, padding: "10px 12px", borderRadius: 12, background: "#FFFFFF", border: `1.5px solid ${C.emerald}` }}>
+                  <div style={{ fontFamily: MONO, fontSize: 17, fontWeight: 800, color: C.sub }}>
+                    Left 5×7=35  |  Right 4×9=36
+                  </div>
+                  <div style={{ fontFamily: MONO, fontSize: 22, fontWeight: 900, color: C.emerald, marginTop: 4 }}>
+                    36 &gt; 35 ⇒ 4/7 Is Bigger ✓
+                  </div>
+                </div>
+              )}
+            </GlowCard>
           </div>
         </div>
       )}
